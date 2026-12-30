@@ -67,4 +67,42 @@
 </main>
 <footer><a class="brand" href="#"><span class="brand-mark">D</span><span>DARBAR <small>CAR RENTAL</small></span></a><p>© <span id="year"></span> DARBAR CAR RENTAL · JODHPUR, RAJASTHAN</p><a href="#home">Back to top ↑</a></footer>
 <script src="script.js"></script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBXz7CNeZxyZauSped0gPcXTP7kks8dyf4",
+    authDomain: "darbar-car-rental.firebaseapp.com",
+    projectId: "darbar-car-rental",
+    storageBucket: "darbar-car-rental.firebasestorage.app",
+    messagingSenderId: "651317434364",
+    appId: "1:651317434364:web:bbd70665a151ee37cb0479",
+    measurementId: "G-Z6TZBQZ4RS"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const form = document.getElementById("bookingForm");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      await addDoc(collection(db, "bookings"), {
+        ...data,
+        status: "new",
+        createdAt: serverTimestamp()
+      });
+
+      const msg = encodeURIComponent(
+        `Darbar Car Rental Enquiry:\nName: ${data.name || ""}\nPhone: ${data.phone || ""}\nCar: ${data.car || ""}\nPickup: ${data.location || ""} (${data.pickup || ""})\nDetails: ${data.details || ""}`
+      );
+      window.open(`https://wa.me/919680370991?text=${msg}`, "_blank");
+      form.reset();
+    });
+  }
+</script>
+
 </body></html>
