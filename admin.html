@@ -360,3 +360,97 @@ function renderCars() {
         <h3>${esc(c.name || "-")}</h3>
         <small>${esc(c.type || "-")} · ${esc(c.fuel || "-")} · ${c.seats || "-"} Seats ${c.tag ? "· " + esc(c.tag) : ""}</small>
         <div class="price-tag">12hr: ₹${c.price12 || "-"} · 24hr: ₹${c.price24 || "-"}</div>
+      </div>
+      <div class="actions">
+        <button class="btn-edit" data-id="${c.id}" data-act="edit">✏️ Edit</button>
+        <button class="btn-del2" data-id="${c.id}" data-act="delete">🗑️ Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  carListEl.querySelectorAll("button[data-act]").forEach(btn => {
+    btn.addEventListener("click", () => handleCarAction(btn.dataset.id, btn.dataset.act));
+  });
+}
+
+async function handleCarAction(id, act) {
+  if (act === "edit") {
+    const car = allCars.find(c => c.id === id);
+    if (!car) return;
+    editingCarId = id;
+    document.getElementById("modalTitle").textContent = "Edit Car";
+    document.getElementById("cName").value = car.name || "";
+    document.getElementById("cImage").value = car.image || "";
+    document.getElementById("cType").value = car.type || "hatchback";
+    document.getElementById("cFuel").value = car.fuel || "Petrol";
+    document.getElementById("cP12").value = car.price12 || "";
+    document.getElementById("cP24").value = car.price24 || "";
+    document.getElementById("cSeats").value = car.seats || "";
+    document.getElementById("cTag").value = car.tag || "";
+    carModal.classList.add("show");
+    return;
+  }
+
+  if (act === "delete") {
+    if (!confirm("Delete this car permanently?")) return;
+    try { await deleteDoc(doc(db, "cars", id)); }
+    catch (e) { alert("Delete failed: " + e.message); }
+  }
+}
+
+document.getElementById("addCarBtn").addEventListener("click", () => {
+  editingCarId = null;
+  document.getElementById("modalTitle").textContent = "Add Car";
+  document.getElementById("cName").value = "";
+  document.getElementById("cImage").value = "";
+  document.getElementById("cType").value = "hatchback";
+  document.getElementById("cFuel").value = "Petrol";
+  document.getElementById("cP12").value = "";
+  document.getElementById("cP24").value = "";
+  document.getElementById("cSeats").value = "";
+  document.getElementById("cTag").value = "";
+  carModal.classList.add("show");
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  carModal.classList.remove("show");
+});
+
+document.getElementById("saveCarBtn").addEventListener("click", async () => {
+  const data = {
+    name: document.getElementById("cName").value.trim(),
+    image: document.getElementById("cImage").value.trim(),
+    type: document.getElementById("cType").value,
+    fuel: document.getElementById("cFuel").value,
+    price12: Number(document.getElementById("cP12").value) || 0,
+    price24: Number(document.getElementById("cP24").value) || 0,
+    seats: Number(document.getElementById("cSeats").value) || 5,
+    tag: document.getElementById("cTag").value.trim(),
+    active: true
+  };
+
+  if (!data.name || !data.image) {
+    alert("Car name aur image URL zaruri hai!");
+    return;
+  }
+
+  try {
+    if (editingCarId) {
+      await updateDoc(doc(db, "cars", editingCarId), data);
+    } else {
+      await addDoc(collection(db, "cars"), { ...data, createdAt: Date.now() });
+    }
+    carModal.classList.remove("show");
+  } catch (e) {
+    alert("Save failed: " + e.message);
+  }
+});
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+</script>
+</body>
+</html>
