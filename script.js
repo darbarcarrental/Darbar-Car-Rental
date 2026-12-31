@@ -1,7 +1,5 @@
 // ================== CONFIG ==================
 const WHATSAPP_NUMBER = "919680370991";
-// ⚠️ नीचे अपनी PHP hosting का notify.php URL डालो
-const NOTIFY_URL = "https://prv.rf.gd/notify.php";
 
 // ================== FIREBASE ==================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
@@ -178,16 +176,6 @@ if (form) {
     ].join("\n");
 
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
-
-    try {
-      await fetch(NOTIFY_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(booking)
-      });
-    } catch (err) {
-      console.warn("Telegram notify skip:", err);
-    }
 
     form.reset();
     btn.disabled = false;
