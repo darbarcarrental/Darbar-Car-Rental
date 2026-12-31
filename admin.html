@@ -9,13 +9,15 @@
     body{font-family:system-ui,-apple-system,sans-serif;background:#f5f3ee;color:#171715}
     .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
     .login-box{background:#fff;padding:35px 30px;width:100%;max-width:380px;box-shadow:0 20px 50px #0000001a;border-top:4px solid #c6a05a}
-    .login-box h1{font-size:22px;margin-bottom:5px}
-    .login-box p{font-size:12px;color:#777;margin-bottom:22px}
+    .login-box h1{font-size:22px;margin-bottom:5px;text-align:center}
+    .login-box p{font-size:12px;color:#777;margin-bottom:22px;text-align:center}
     .login-box input{width:100%;padding:13px;border:1px solid #ddd;background:#fbfaf7;margin-bottom:13px;font-size:14px;outline:none}
     .login-box input:focus{border-color:#c6a05a}
     .login-box button{width:100%;padding:14px;background:#171715;color:#c6a05a;border:0;font-weight:700;letter-spacing:1px;font-size:12px;cursor:pointer}
     .login-box button:hover{background:#c6a05a;color:#171715}
     .err{color:#c0392b;font-size:12px;margin-top:12px;min-height:18px}
+    .admin-logo{text-align:center;margin-bottom:15px}
+    .admin-logo img{width:100px;height:100px;object-fit:contain}
 
     .dash{display:none;min-height:100vh}
     .dash.show{display:block}
@@ -24,6 +26,7 @@
     .top span{color:#c6a05a;font-size:10px;letter-spacing:3px;display:block;margin-top:3px}
     .logout{background:none;border:1px solid #c6a05a;color:#c6a05a;padding:9px 15px;font-size:11px;cursor:pointer}
     .logout:hover{background:#c6a05a;color:#10100f}
+    .top-logo{width:48px;height:48px;object-fit:contain}
     .tabs{display:flex;background:#fff;border-bottom:1px solid #eee;padding:0 5%}
     .tabs button{background:none;border:0;padding:16px 20px;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;color:#888;border-bottom:3px solid transparent}
     .tabs button.active{color:#171715;border-bottom-color:#c6a05a}
@@ -97,6 +100,7 @@
 
 <div class="login-wrap" id="loginWrap">
   <div class="login-box">
+    <div class="admin-logo"><img src="logo.png" alt="Darbar Logo"></div>
     <h1>DARBAR ADMIN</h1>
     <p>Login to manage bookings & cars</p>
     <input id="email" type="email" placeholder="Admin email" autocomplete="username">
@@ -108,7 +112,10 @@
 
 <div class="dash" id="dash">
   <div class="top">
-    <div><h1>DARBAR CAR RENTAL</h1><span>ADMIN PANEL</span></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <img class="top-logo" src="logo.png" alt="Darbar Logo">
+      <div><h1>DARBAR CAR RENTAL</h1><span>ADMIN PANEL</span></div>
+    </div>
     <button class="logout" id="logoutBtn">LOGOUT</button>
   </div>
   <div class="tabs">
