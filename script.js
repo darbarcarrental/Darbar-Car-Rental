@@ -1,7 +1,9 @@
+// ================== CONFIG ==================
 const WHATSAPP_NUMBER = "919680370991";
 
+// ================== FIREBASE ==================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp }
+import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -16,6 +18,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+// ================== UI ==================
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
 if (menuToggle && nav) {
@@ -25,6 +28,7 @@ if (menuToggle && nav) {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// ================== FILTERS (buttons) ==================
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
@@ -36,25 +40,89 @@ document.querySelectorAll(".filter").forEach(button => {
   });
 });
 
-document.querySelectorAll(".book-car").forEach(button => {
-  button.addEventListener("click", () => {
-    document.getElementById("carSelect").value = button.dataset.car;
-    document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-  });
-});
-
+// ================== DATE VALIDATION ==================
 const today = new Date().toISOString().split("T")[0];
 const pickupEl = document.getElementById("pickup");
 const returnEl = document.getElementById("return");
-pickupEl.min = today;
-returnEl.min = today;
-pickupEl.addEventListener("change", e => {
-  returnEl.min = e.target.value;
-  if (returnEl.value && returnEl.value < e.target.value) {
-    returnEl.value = e.target.value;
+if (pickupEl && returnEl) {
+  pickupEl.min = today;
+  returnEl.min = today;
+  pickupEl.addEventListener("change", e => {
+    returnEl.min = e.target.value;
+    if (returnEl.value && returnEl.value < e.target.value) {
+      returnEl.value = e.target.value;
+    }
+  });
+}
+
+// ================== LOAD CARS FROM FIRESTORE ==================
+const carGrid = document.getElementById("carGrid");
+const carSelect = document.getElementById("carSelect");
+
+function renderCars(cars) {
+  if (!carGrid) return;
+  if (!cars.length) {
+    carGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#888">No cars available right now.</div>';
+    return;
   }
+
+  carGrid.innerHTML = cars.map(c => {
+    const tag = c.tag ? `<span class="tag">${esc(c.tag)}</span>` : "";
+    const typeLabel = (c.type || "").charAt(0).toUpperCase() + (c.type || "").slice(1);
+    return `
+      <article class="car-card" data-type="${esc(c.type || "")}">
+        <div class="car-image">
+          <img src="${esc(c.image || "")}" alt="${esc(c.name || "")}" loading="lazy">
+          ${tag}
+        </div>
+        <div class="car-info">
+          <div>
+            <h3>${esc(c.name || "")}</h3>
+            <p>${esc(typeLabel)} · ${esc(c.fuel || "")} · ${esc(c.seats || "")} Seats</p>
+          </div>
+          <div class="price">₹${c.price12 || "-"}<small>12hr · ₹${c.price24 || "-"} 24hr</small></div>
+        </div>
+        <button class="book-car" data-car="${esc(c.name || "")}">Enquire about car <span>↗</span></button>
+      </article>
+    `;
+  }).join("");
+
+  // Book buttons
+  carGrid.querySelectorAll(".book-car").forEach(button => {
+    button.addEventListener("click", () => {
+      if (carSelect) carSelect.value = button.dataset.car;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // Dropdown options
+  if (carSelect) {
+    const current = carSelect.value;
+    carSelect.innerHTML = '<option>Any available car</option>' +
+      cars.map(c => `<option>${esc(c.name || "")}</option>`).join("");
+    if (current && [...carSelect.options].some(o => o.value === current)) {
+      carSelect.value = current;
+    }
+  }
+
+  // Re-apply filter
+  const activeFilter = document.querySelector(".filter.active")?.dataset.filter || "all";
+  carGrid.querySelectorAll(".car-card").forEach(card => {
+    card.style.display = activeFilter === "all" || card.dataset.type === activeFilter ? "" : "none";
+  });
+}
+
+const carsQuery = query(collection(db, "cars"), orderBy("name"));
+onSnapshot(carsQuery, snap => {
+  const cars = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .filter(c => c.active !== false);
+  renderCars(cars);
+}, err => {
+  console.error("Cars load error:", err);
+  if (carGrid) carGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#888">Could not load cars. Refresh karke try karo.</div>';
 });
 
+// ================== BOOKING FORM ==================
 const form = document.getElementById("bookingForm");
 if (form) {
   form.addEventListener("submit", async e => {
@@ -127,4 +195,11 @@ if (form) {
     btn.innerHTML = original;
     alert("✅ Enquiry bhej di gayi! WhatsApp me message send karo.");
   });
+}
+
+// ================== HELPERS ==================
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
