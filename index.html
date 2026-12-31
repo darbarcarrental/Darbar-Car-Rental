@@ -140,7 +140,7 @@ if (form) {
       `📅 Return Date: ${data.return}\n` +
       `📝 Details: ${data.details || "-"}`
     );
-    window.open(`https://wa.me/9680370991?text=${msg}`, "_blank");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
 
     form.reset();
     btn.disabled = false;
@@ -148,5 +148,4 @@ if (form) {
     alert("✅ Enquiry भेज दी गई! WhatsApp में message send करो।");
   });
 }
-
 </body></html>
