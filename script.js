@@ -1,13 +1,11 @@
-// ================== CONFIG ==================
 const WHATSAPP_NUMBER = "919680370991";
 
-// ================== FIREBASE ==================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD-8yqJW44EKBcqyQ81Jp7uk2oE7OcR3OE",
+  apiKey: "AIzaSyBXr7CMeZny2AuSpedOqPCxTP7kkx8dyf4",
   authDomain: "darbar-car-rental.firebaseapp.com",
   projectId: "darbar-car-rental",
   storageBucket: "darbar-car-rental.firebasestorage.app",
@@ -18,7 +16,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// ================== UI ==================
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
 if (menuToggle && nav) {
@@ -46,7 +43,6 @@ document.querySelectorAll(".book-car").forEach(button => {
   });
 });
 
-// ================== DATE VALIDATION ==================
 const today = new Date().toISOString().split("T")[0];
 const pickupEl = document.getElementById("pickup");
 const returnEl = document.getElementById("return");
@@ -59,7 +55,6 @@ pickupEl.addEventListener("change", e => {
   }
 });
 
-// ================== BOOKING FORM ==================
 const form = document.getElementById("bookingForm");
 if (form) {
   form.addEventListener("submit", async e => {
