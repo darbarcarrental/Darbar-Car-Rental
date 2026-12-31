@@ -127,22 +127,14 @@ input:focus,select:focus,textarea:focus{border-color:#bd984f}
   justify-content:center;
   margin-bottom:16px;
   background:#252420;
-  color:#c6a05a;
   border:1px solid #3a3830;
+  overflow:hidden;
 }
-.contact-icon svg{
-  width:30px;
-  height:30px;
-}
-.wa-card .contact-icon{
-  background:#0e2e1b;
-  color:#25D366;
-  border-color:#25D36644;
-}
-.insta-card .contact-icon{
-  background:#2e0e19;
-  color:#E1306C;
-  border-color:#E1306C44;
+.contact-icon img{
+  width:40px;
+  height:40px;
+  object-fit:contain;
+  display:block;
 }
 .contact-card h3{font:700 20px 'Playfair Display';margin:0 0 8px;color:#fff}
 .contact-card p{font-size:12px;color:#c6a05a;margin:0 0 18px;word-break:break-word}
