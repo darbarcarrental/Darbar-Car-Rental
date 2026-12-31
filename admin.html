@@ -58,7 +58,6 @@
     .btn-del{background:#eee;color:#666}
     .empty{text-align:center;padding:50px 20px;color:#999;font-size:13px}
 
-    /* CARS */
     .car-add{background:#171715;color:#c6a05a;border:0;padding:12px 22px;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;margin-bottom:20px}
     .car-card-admin{background:#fff;padding:15px;margin-bottom:12px;display:flex;gap:15px;align-items:center;box-shadow:0 4px 15px #0000000a;border-left:3px solid #c6a05a}
     .car-card-admin img{width:110px;height:80px;object-fit:cover;border-radius:4px}
@@ -72,7 +71,6 @@
     .btn-edit:hover{background:#2980b9}
     .btn-del2{background:#eee;color:#666}
 
-    /* MODAL */
     .modal{position:fixed;inset:0;background:#000000aa;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
     .modal.show{display:flex}
     .modal-box{background:#fff;padding:25px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
@@ -142,7 +140,6 @@
   </div>
 </div>
 
-<!-- CAR MODAL -->
 <div class="modal" id="carModal">
   <div class="modal-box">
     <h3 id="modalTitle">Add Car</h3>
@@ -213,7 +210,6 @@ let unsubBookings = null;
 let unsubCars = null;
 let editingCarId = null;
 
-// ---------- LOGIN ----------
 document.getElementById("loginBtn").addEventListener("click", async () => {
   errEl.textContent = "";
   const email = document.getElementById("email").value.trim();
@@ -245,7 +241,6 @@ onAuthStateChanged(auth, user => {
 
 document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-// ---------- TABS ----------
 document.querySelectorAll(".tabs button").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
@@ -256,7 +251,6 @@ document.querySelectorAll(".tabs button").forEach(btn => {
   });
 });
 
-// ---------- LISTENERS ----------
 function startListeners() {
   const q = query(collection(db, "bookings"), orderBy("createdAt", "desc"));
   unsubBookings = onSnapshot(q, snap => {
@@ -277,7 +271,6 @@ function startListeners() {
   });
 }
 
-// ---------- BOOKINGS RENDER ----------
 function renderBookings() {
   document.getElementById("stTotal").textContent = allBookings.length;
   document.getElementById("stNew").textContent = allBookings.filter(b => (b.status || "new") === "new").length;
@@ -354,7 +347,6 @@ document.querySelectorAll("#filters button").forEach(btn => {
   });
 });
 
-// ---------- CARS RENDER ----------
 function renderCars() {
   if (!allCars.length) {
     carListEl.innerHTML = '<div class="empty">No cars yet. Add your first car!</div>';
@@ -368,98 +360,3 @@ function renderCars() {
         <h3>${esc(c.name || "-")}</h3>
         <small>${esc(c.type || "-")} · ${esc(c.fuel || "-")} · ${c.seats || "-"} Seats ${c.tag ? "· " + esc(c.tag) : ""}</small>
         <div class="price-tag">12hr: ₹${c.price12 || "-"} · 24hr: ₹${c.price24 || "-"}</div>
-      </div>
-      <div class="actions">
-        <button class="btn-edit" data-id="${c.id}" data-act="edit">✏️ Edit</button>
-        <button class="btn-del2" data-id="${c.id}" data-act="delete">🗑️ Delete</button>
-      </div>
-    </div>
-  `).join("");
-
-  carListEl.querySelectorAll("button[data-act]").forEach(btn => {
-    btn.addEventListener("click", () => handleCarAction(btn.dataset.id, btn.dataset.act));
-  });
-}
-
-async function handleCarAction(id, act) {
-  if (act === "edit") {
-    const car = allCars.find(c => c.id === id);
-    if (!car) return;
-    editingCarId = id;
-    document.getElementById("modalTitle").textContent = "Edit Car";
-    document.getElementById("cName").value = car.name || "";
-    document.getElementById("cImage").value = car.image || "";
-    document.getElementById("cType").value = car.type || "hatchback";
-    document.getElementById("cFuel").value = car.fuel || "Petrol";
-    document.getElementById("cP12").value = car.price12 || "";
-    document.getElementById("cP24").value = car.price24 || "";
-    document.getElementById("cSeats").value = car.seats || "";
-    document.getElementById("cTag").value = car.tag || "";
-    carModal.classList.add("show");
-    return;
-  }
-
-  if (act === "delete") {
-    if (!confirm("Delete this car permanently?")) return;
-    try { await deleteDoc(doc(db, "cars", id)); }
-    catch (e) { alert("Delete failed: " + e.message); }
-  }
-}
-
-// ---------- ADD/EDIT MODAL ----------
-document.getElementById("addCarBtn").addEventListener("click", () => {
-  editingCarId = null;
-  document.getElementById("modalTitle").textContent = "Add Car";
-  document.getElementById("cName").value = "";
-  document.getElementById("cImage").value = "";
-  document.getElementById("cType").value = "hatchback";
-  document.getElementById("cFuel").value = "Petrol";
-  document.getElementById("cP12").value = "";
-  document.getElementById("cP24").value = "";
-  document.getElementById("cSeats").value = "";
-  document.getElementById("cTag").value = "";
-  carModal.classList.add("show");
-});
-
-document.getElementById("closeModalBtn").addEventListener("click", () => {
-  carModal.classList.remove("show");
-});
-
-document.getElementById("saveCarBtn").addEventListener("click", async () => {
-  const data = {
-    name: document.getElementById("cName").value.trim(),
-    image: document.getElementById("cImage").value.trim(),
-    type: document.getElementById("cType").value,
-    fuel: document.getElementById("cFuel").value,
-    price12: Number(document.getElementById("cP12").value) || 0,
-    price24: Number(document.getElementById("cP24").value) || 0,
-    seats: Number(document.getElementById("cSeats").value) || 5,
-    tag: document.getElementById("cTag").value.trim(),
-    active: true
-  };
-
-  if (!data.name || !data.image) {
-    alert("Car name aur image URL zaruri hai!");
-    return;
-  }
-
-  try {
-    if (editingCarId) {
-      await updateDoc(doc(db, "cars", editingCarId), data);
-    } else {
-      await addDoc(collection(db, "cars"), { ...data, createdAt: Date.now() });
-    }
-    carModal.classList.remove("show");
-  } catch (e) {
-    alert("Save failed: " + e.message);
-  }
-});
-
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-</script>
-</body>
-</html>
