@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms & Rules | DARBAR CAR RENTAL</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0d0d0b;color:#fff;font-family:'DM Sans',sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+
+    .top-bar{
+      background:#10100f;
+      padding:18px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #222;
+    }
+    .top-bar .brand{
+      display:flex;align-items:center;gap:10px;
+      font-weight:700;letter-spacing:2px;font-size:14px;
+    }
+    .top-bar .brand img{width:42px;height:42px;object-fit:contain}
+    .top-bar .brand small{display:block;font-size:9px;letter-spacing:4px;color:#c9a45d;margin-top:3px}
+    .back-btn{
+      font-size:11px;letter-spacing:1px;color:#c6a05a;
+      border:1px solid #c6a05a;padding:8px 14px;text-transform:uppercase;
+    }
+    .back-btn:hover{background:#c6a05a;color:#111}
+
+    .terms-wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:70px 6% 90px;
+    }
+    .terms-head{
+      text-align:center;
+      margin-bottom:50px;
+    }
+    .terms-head .eyebrow{
+      font-size:10px;letter-spacing:3px;color:#c9a45d;font-weight:700;
+    }
+    .terms-head h1{
+      font:700 clamp(34px,6vw,54px) 'Playfair Display',serif;
+      margin:10px 0 15px;
+    }
+    .terms-head h1 em{font-style:normal;color:#cba65e}
+    .terms-head p{
+      color:#aaa79f;font-size:14px;max-width:600px;margin:0 auto;
+    }
+
+    .terms-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+    .terms-card{
+      background:#171715;
+      border:1px solid #2b2a25;
+      padding:28px 24px;
+      transition:.3s;
+    }
+    .terms-card:hover{
+      border-color:#c6a05a;
+      transform:translateY(-4px);
+    }
+    .terms-icon{
+      width:56px;height:56px;border-radius:50%;
+      background:#252420;border:1px solid #3a3830;
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:18px;overflow:hidden;
+    }
+    .terms-icon img{width:34px;height:34px;object-fit:contain}
+    .terms-card h2{
+      font:700 20px 'Playfair Display',serif;
+      color:#d8b26a;margin-bottom:14px;
+    }
+    .terms-card ul{list-style:none;padding:0;margin:0}
+    .terms-card li{
+      font-size:13px;color:#c8c5bc;
+      padding-left:18px;position:relative;margin-bottom:8px;
+    }
+    .terms-card li::before{
+      content:"•";position:absolute;left:0;color:#c6a05a;font-weight:700;
+    }
+
+    .terms-note{
+      text-align:center;
+      font-size:12px;color:#88857c;
+      margin-top:45px;line-height:1.8;
+    }
+
+    @media(max-width:850px){ .terms-grid{grid-template-columns:1fr 1fr} }
+    @media(max-width:600px){ .terms-grid{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="Darbar Logo">
+    <span>DARBAR <small>CAR RENTAL</small></span>
+  </a>
+  <a class="back-btn" href="index.html">← Back to Home</a>
+</div>
+
+<div class="terms-wrap">
+  <div class="terms-head">
+    <p class="eyebrow">IMPORTANT INFORMATION</p>
+    <h1>Rental <em>Terms & Rules</em></h1>
+    <p>Please read our rental policy carefully before booking. These terms ensure a safe, smooth and transparent experience for every customer.</p>
+  </div>
+
+  <div class="terms-grid">
+    <!-- DOCUMENTS -->
+    <div class="terms-card">
+      <div class="terms-icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Documents">
+      </div>
+      <h2>Documents Required</h2>
+      <ul>
+        <li>Original Aadhaar Card</li>
+        <li>Valid Driving License</li>
+        <li>One Passport-size Photo (optional)</li>
+        <li>Address Proof (for outstation)</li>
+      </ul>
+    </div>
+
+    <!-- DEPOSIT -->
+    <div class="terms-card">
+      <div class="terms-icon">
+        <img src="https://img.icons8.com/color/96/money-bag.png" alt="Deposit">
+      </div>
+      <h2>Security Deposit</h2>
+      <ul>
+        <li>Refundable deposit required at pickup</li>
+        <li>Deposit amount depends on car model</li>
+        <li>Refunded after car inspection on return</li>
+        <li>No deposit for chauffeur-driven bookings</li>
+      </ul>
+    </div>
+
+    <!-- SAFETY -->
+    <div class="terms-card">
+      <div class="terms-icon">
+        <img src="https://img.icons8.com/color/96/shield.png" alt="Safety">
+      </div>
+      <h2>Safety & Rules</h2>
+      <ul>
+        <li>No smoking or alcohol inside car</li>
+        <li>Traffic fines are customer's responsibility</li>
+        <li>Damage charges as per actual repair</li>
+        <li>Car must be driven by licensed driver only</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="terms-note">By booking with DARBAR CAR RENTAL, you agree to all the above terms and conditions. Final fare and availability will be confirmed directly by our team.</p>
+</div>
+
+</body>
+</html>
