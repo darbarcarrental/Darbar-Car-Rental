@@ -1,5 +1,7 @@
 // ================== CONFIG ==================
 const WHATSAPP_NUMBER = "919680370991";
+// ⚠️ नीचे अपनी PHP hosting का notify.php URL डालो
+const NOTIFY_URL = "https://your-php-hosting.com/notify.php";
 
 // ================== FIREBASE ==================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
@@ -28,7 +30,7 @@ if (menuToggle && nav) {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ================== FILTERS (buttons) ==================
+// ================== FILTERS ==================
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
@@ -87,7 +89,6 @@ function renderCars(cars) {
     `;
   }).join("");
 
-  // Book buttons
   carGrid.querySelectorAll(".book-car").forEach(button => {
     button.addEventListener("click", () => {
       if (carSelect) carSelect.value = button.dataset.car;
@@ -95,7 +96,6 @@ function renderCars(cars) {
     });
   });
 
-  // Dropdown options
   if (carSelect) {
     const current = carSelect.value;
     carSelect.innerHTML = '<option>Any available car</option>' +
@@ -105,7 +105,6 @@ function renderCars(cars) {
     }
   }
 
-  // Re-apply filter
   const activeFilter = document.querySelector(".filter.active")?.dataset.filter || "all";
   carGrid.querySelectorAll(".car-card").forEach(card => {
     card.style.display = activeFilter === "all" || card.dataset.type === activeFilter ? "" : "none";
@@ -181,7 +180,7 @@ if (form) {
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
 
     try {
-      await fetch("notify.php", {
+      await fetch(NOTIFY_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(booking)
