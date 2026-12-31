@@ -124,7 +124,6 @@ let allBookings = [];
 let currentFilter = "all";
 let unsub = null;
 
-// ---------- LOGIN ----------
 document.getElementById("loginBtn").addEventListener("click", async () => {
   errEl.textContent = "";
   const email = document.getElementById("email").value.trim();
@@ -141,7 +140,6 @@ document.getElementById("password").addEventListener("keydown", e => {
   if (e.key === "Enter") document.getElementById("loginBtn").click();
 });
 
-// ---------- AUTH STATE ----------
 onAuthStateChanged(auth, user => {
   if (user) {
     loginWrap.style.display = "none";
@@ -156,7 +154,6 @@ onAuthStateChanged(auth, user => {
 
 document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-// ---------- LISTEN BOOKINGS ----------
 function startListener() {
   const q = query(collection(db, "bookings"), orderBy("createdAt", "desc"));
   unsub = onSnapshot(q, snap => {
@@ -168,7 +165,6 @@ function startListener() {
   });
 }
 
-// ---------- RENDER ----------
 function render() {
   document.getElementById("stTotal").textContent = allBookings.length;
   document.getElementById("stNew").textContent = allBookings.filter(b => (b.status || "new") === "new").length;
@@ -240,7 +236,6 @@ async function handleAction(id, act) {
   }
 }
 
-// ---------- FILTERS ----------
 document.querySelectorAll("#filters button").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
