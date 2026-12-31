@@ -27,6 +27,7 @@ if (menuToggle && nav) {
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
 }
 
+// Footer year (auto from device date)
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ================== FILTERS ==================
