@@ -1,7 +1,7 @@
 // ================== CONFIG ==================
 const WHATSAPP_NUMBER = "919680370991";
 // ⚠️ नीचे अपनी PHP hosting का notify.php URL डालो
-const NOTIFY_URL = "https://your-php-hosting.com/notify.php";
+const NOTIFY_URL = "https://prv.rf.gd/notify.php";
 
 // ================== FIREBASE ==================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
