@@ -170,7 +170,6 @@ function startListener() {
 
 // ---------- RENDER ----------
 function render() {
-  // Stats
   document.getElementById("stTotal").textContent = allBookings.length;
   document.getElementById("stNew").textContent = allBookings.filter(b => (b.status || "new") === "new").length;
   document.getElementById("stConf").textContent = allBookings.filter(b => b.status === "confirmed").length;
@@ -221,7 +220,6 @@ function render() {
     `;
   }).join("");
 
-  // Attach actions
   listEl.querySelectorAll("button[data-act]").forEach(btn => {
     btn.addEventListener("click", () => handleAction(btn.dataset.id, btn.dataset.act));
   });
