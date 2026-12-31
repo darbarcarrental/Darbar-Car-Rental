@@ -27,7 +27,7 @@ a{color:inherit;text-decoration:none}
 .header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#10100f;color:#fff;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:2px;font-size:14px}
 .brand small{display:block;font-size:9px;letter-spacing:4px;color:#c9a45d;margin-top:4px}
-nav{display:flex;gap:30px;align-items:center;font-size:12px;color:#d6d4ce}
+nav{display:flex;gap:26px;align-items:center;font-size:12px;color:#d6d4ce}
 nav a:hover{color:#d7b36e}
 .nav-cta{border:1px solid #b99350;padding:12px 19px;color:#e1c184}
 .menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
@@ -54,7 +54,7 @@ nav a:hover{color:#d7b36e}
 .booking-strip .mini-label{color:#40341f}
 .section{padding:100px 9%}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px}
-.section h2,.booking-copy h2,.final-cta h2,.contact-heading h2{font:700 clamp(38px,5vw,58px) 'Playfair Display';margin:12px 0 25px}
+.section h2,.booking-copy h2,.final-cta h2,.contact-heading h2,.terms-heading h2{font:700 clamp(38px,5vw,58px) 'Playfair Display';margin:12px 0 25px}
 .section-heading>p{max-width:350px;color:#77766f;font-size:13px;line-height:1.8}
 .filters{display:flex;gap:9px;margin:35px 0 25px}
 .filter{border:1px solid #d8d5cc;background:transparent;padding:10px 17px;font-size:11px;cursor:pointer;color:#69675f}
@@ -97,6 +97,45 @@ input:focus,select:focus,textarea:focus{border-color:#bd984f}
 .submit-btn{width:100%;margin-top:12px}
 .form-small{font-size:9px;color:#999;line-height:1.6}
 
+/* ================= TERMS & RULES SECTION (3 CARDS) ================= */
+.terms-section{
+  background:#0d0d0b;
+  color:#fff;
+  padding:90px 9%;
+  border-top:1px solid #1f1e1a;
+}
+.terms-inner{max-width:1150px;margin:0 auto}
+.terms-heading{text-align:center;max-width:650px;margin:0 auto 55px}
+.terms-heading p:not(.eyebrow){color:#aaa79f;font-size:13px;line-height:1.8}
+.terms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.terms-card{
+  background:#171715;
+  border:1px solid #2b2a25;
+  padding:26px 24px;
+  transition:all .3s;
+}
+.terms-card:hover{border-color:#c6a05a;transform:translateY(-4px)}
+.terms-icon{
+  width:52px;height:52px;border-radius:50%;
+  background:#252420;border:1px solid #3a3830;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;overflow:hidden;
+}
+.terms-icon img{width:32px;height:32px;object-fit:contain}
+.terms-card h3{font:700 19px 'Playfair Display';margin:0 0 12px;color:#d8b26a}
+.terms-card ul{list-style:none;padding:0;margin:0}
+.terms-card li{
+  font-size:12px;color:#c8c5bc;line-height:1.7;
+  padding-left:16px;position:relative;margin-bottom:6px;
+}
+.terms-card li::before{
+  content:"•";position:absolute;left:0;color:#c6a05a;font-weight:700;
+}
+.terms-note{
+  text-align:center;font-size:11px;color:#88857c;
+  margin-top:35px;line-height:1.7;
+}
+
 /* ================= CONTACT SECTION ================= */
 .contact-section{background:#11110f;color:#fff;padding:90px 9%}
 .contact-inner{max-width:1150px;margin:0 auto}
@@ -104,49 +143,26 @@ input:focus,select:focus,textarea:focus{border-color:#bd984f}
 .contact-heading p:not(.eyebrow){color:#aaa79f;font-size:13px;line-height:1.8}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .contact-card{
-  background:#1a1a17;
-  border:1px solid #2d2b25;
-  padding:30px 25px;
-  text-align:center;
-  transition:all .3s;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+  background:#1a1a17;border:1px solid #2d2b25;padding:30px 25px;
+  text-align:center;transition:all .3s;
+  display:flex;flex-direction:column;align-items:center;
 }
-.contact-card:hover{
-  transform:translateY(-5px);
-  border-color:#c6a05a;
-  background:#20201c;
-}
+.contact-card:hover{transform:translateY(-5px);border-color:#c6a05a;background:#20201c}
 .contact-icon{
-  width:64px;
-  height:64px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:16px;
-  background:#252420;
-  border:1px solid #3a3830;
+  width:64px;height:64px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;background:#252420;border:1px solid #3a3830;
   overflow:hidden;
 }
-.contact-icon img{
-  width:40px;
-  height:40px;
-  object-fit:contain;
-  display:block;
-}
+.contact-icon img{width:40px;height:40px;object-fit:contain;display:block}
 .contact-card h3{font:700 20px 'Playfair Display';margin:0 0 8px;color:#fff}
 .contact-card p{font-size:12px;color:#c6a05a;margin:0 0 18px;word-break:break-word}
 .contact-btn{
   font-size:10px;font-weight:700;letter-spacing:1px;
   border:1px solid #c6a05a;color:#c6a05a;
-  padding:9px 16px;text-transform:uppercase;
-  transition:.2s;
+  padding:9px 16px;text-transform:uppercase;transition:.2s;
 }
-.contact-card:hover .contact-btn{
-  background:#c6a05a;color:#11110f;
-}
+.contact-card:hover .contact-btn{background:#c6a05a;color:#11110f}
 
 .final-cta{text-align:center;background:#11110f;color:white;padding:75px 20px;border-top:1px solid #222}
 .final-cta h2{margin:15px 0 30px}
@@ -161,6 +177,7 @@ footer>a:last-child{color:#d4b16e}
   .car-grid{grid-template-columns:repeat(2,1fr)}
   .booking-section{gap:5%}
   .contact-grid{grid-template-columns:repeat(2,1fr)}
+  .terms-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
   .header{height:70px;padding:0 5%}
@@ -183,6 +200,8 @@ footer>a:last-child{color:#d4b16e}
   .booking-section{grid-template-columns:1fr;gap:35px}
   .booking-form{padding:22px}
   .two-col{grid-template-columns:1fr;gap:0}
+  .terms-section{padding:70px 6%}
+  .terms-grid{grid-template-columns:1fr}
   .contact-section{padding:70px 6%}
   .contact-grid{grid-template-columns:1fr}
   footer{flex-direction:column;text-align:center}
