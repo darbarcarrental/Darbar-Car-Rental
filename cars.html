@@ -53,14 +53,13 @@ const cars = [
 document.getElementById("seedBtn").addEventListener("click", async () => {
   log.innerHTML = "⏳ Adding cars...";
 
-  // पहले पुरानी cars delete करो (ताकि duplicate न हो)
   try {
     const old = await getDocs(collection(db, "cars"));
     for (const d of old.docs) {
       await deleteDoc(doc(db, "cars", d.id));
     }
   } catch (e) {
-    log.innerHTML += `<div class="err">Purani cars delete nahi hui (rules check karo): ${e.message}</div>`;
+    log.innerHTML += `<div class="err">Purani cars delete nahi hui: ${e.message}</div>`;
     return;
   }
 
