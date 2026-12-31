@@ -1,5 +1,6 @@
 // ================== CONFIG ==================
-const WHATSAPP_NUMBER = "919680370991";
+const WHATSAPP_NUMBER = "916376190720";    // Main WhatsApp (Enquiry yahan aayegi)
+const WHATSAPP_NUMBER_2 = "917727893665";  // Second number
 
 // ================== FIREBASE ==================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
@@ -175,7 +176,10 @@ if (form) {
       "Please confirm availability and final fare."
     ].join("\n");
 
-    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+    const encoded = encodeURIComponent(msg);
+
+    // WhatsApp Enquiry सीधे 6376190720 पर खुलेगी
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encoded, "_blank");
 
     form.reset();
     btn.disabled = false;
