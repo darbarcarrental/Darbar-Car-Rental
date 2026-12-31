@@ -123,8 +123,8 @@
     <button class="logout" id="logoutBtn">LOGOUT</button>
   </div>
   <div class="tabs">
-    <button class="active" data-tab="bookings">📋 BOOKINGS</button>
-    <button data-tab="cars">🚗 CARS</button>
+    <button class="active" data-tab="bookings">BOOKINGS</button>
+    <button data-tab="cars">CARS</button>
   </div>
   <div class="content">
 
@@ -310,7 +310,7 @@ function renderBookings() {
         <div class="booking-head">
           <div>
             <h3>${name}</h3>
-            <small>📞 ${phone}</small>
+            <small>Phone: ${phone}</small>
           </div>
           <span class="badge ${status}">${status}</span>
         </div>
@@ -323,11 +323,11 @@ function renderBookings() {
           <div><span>Details</span>${esc(b.details || "-")}</div>
         </div>
         <div class="booking-actions">
-          ${status !== "confirmed" ? `<button class="btn-confirm" data-id="${b.id}" data-act="confirmed">✅ Confirm</button>` : ""}
-          ${status !== "cancelled" ? `<button class="btn-cancel" data-id="${b.id}" data-act="cancelled">❌ Cancel</button>` : ""}
-          ${status === "new" ? `<button class="btn-confirm" data-id="${b.id}" data-act="new" style="background:#f39c12">🔄 Reset</button>` : ""}
-          <a class="btn-wa" href="${waLink}" target="_blank">💬 WhatsApp</a>
-          <button class="btn-del" data-id="${b.id}" data-act="delete">🗑️ Delete</button>
+          ${status !== "confirmed" ? `<button class="btn-confirm" data-id="${b.id}" data-act="confirmed">Confirm</button>` : ""}
+          ${status !== "cancelled" ? `<button class="btn-cancel" data-id="${b.id}" data-act="cancelled">Cancel</button>` : ""}
+          ${status === "new" ? `<button class="btn-confirm" data-id="${b.id}" data-act="new" style="background:#f39c12">Reset</button>` : ""}
+          <a class="btn-wa" href="${waLink}" target="_blank">WhatsApp</a>
+          <button class="btn-del" data-id="${b.id}" data-act="delete">Delete</button>
         </div>
       </div>
     `;
@@ -373,8 +373,8 @@ function renderCars() {
         <div class="price-tag">12hr: ₹${c.price12 || "-"} · 24hr: ₹${c.price24 || "-"}</div>
       </div>
       <div class="actions">
-        <button class="btn-edit" data-id="${c.id}" data-act="edit">✏️ Edit</button>
-        <button class="btn-del2" data-id="${c.id}" data-act="delete">🗑️ Delete</button>
+        <button class="btn-edit" data-id="${c.id}" data-act="edit">Edit</button>
+        <button class="btn-del2" data-id="${c.id}" data-act="delete">Delete</button>
       </div>
     </div>
   `).join("");
