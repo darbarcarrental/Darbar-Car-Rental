@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DARBAR ADMIN | Bookings</title>
+  <title>DARBAR ADMIN | Bookings & Cars</title>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:system-ui,-apple-system,sans-serif;background:#f5f3ee;color:#171715}
@@ -19,11 +19,14 @@
 
     .dash{display:none;min-height:100vh}
     .dash.show{display:block}
-    .top{background:#10100f;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+    .top{background:#10100f;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
     .top h1{font-size:16px;letter-spacing:2px}
     .top span{color:#c6a05a;font-size:10px;letter-spacing:3px;display:block;margin-top:3px}
     .logout{background:none;border:1px solid #c6a05a;color:#c6a05a;padding:9px 15px;font-size:11px;cursor:pointer}
     .logout:hover{background:#c6a05a;color:#10100f}
+    .tabs{display:flex;background:#fff;border-bottom:1px solid #eee;padding:0 5%}
+    .tabs button{background:none;border:0;padding:16px 20px;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;color:#888;border-bottom:3px solid transparent}
+    .tabs button.active{color:#171715;border-bottom-color:#c6a05a}
     .content{padding:25px 5%;max-width:1200px;margin:0 auto}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
     .stat{background:#fff;padding:16px;border-left:3px solid #c6a05a}
@@ -55,9 +58,40 @@
     .btn-del{background:#eee;color:#666}
     .empty{text-align:center;padding:50px 20px;color:#999;font-size:13px}
 
+    /* CARS */
+    .car-add{background:#171715;color:#c6a05a;border:0;padding:12px 22px;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;margin-bottom:20px}
+    .car-card-admin{background:#fff;padding:15px;margin-bottom:12px;display:flex;gap:15px;align-items:center;box-shadow:0 4px 15px #0000000a;border-left:3px solid #c6a05a}
+    .car-card-admin img{width:110px;height:80px;object-fit:cover;border-radius:4px}
+    .car-card-admin .info{flex:1;min-width:0}
+    .car-card-admin h3{font-size:15px;margin-bottom:4px}
+    .car-card-admin small{font-size:11px;color:#888;display:block;margin-bottom:4px}
+    .car-card-admin .price-tag{font-size:12px;font-weight:700;color:#27ae60}
+    .car-card-admin .actions{display:flex;gap:6px;flex-direction:column}
+    .car-card-admin .actions button{padding:6px 12px;font-size:10px;font-weight:700;border:0;cursor:pointer;border-radius:3px}
+    .btn-edit{background:#3498db;color:#fff}
+    .btn-edit:hover{background:#2980b9}
+    .btn-del2{background:#eee;color:#666}
+
+    /* MODAL */
+    .modal{position:fixed;inset:0;background:#000000aa;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+    .modal.show{display:flex}
+    .modal-box{background:#fff;padding:25px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+    .modal-box h3{font-size:17px;margin-bottom:15px}
+    .modal-box label{display:block;font-size:10px;color:#777;margin:12px 0 0}
+    .modal-box input,.modal-box select{width:100%;padding:10px;border:1px solid #ddd;background:#fbfaf7;margin-top:5px;font-size:13px;outline:none}
+    .modal-box .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .modal-actions{display:flex;gap:8px;margin-top:20px}
+    .modal-actions button{flex:1;padding:12px;font-size:12px;font-weight:700;border:0;cursor:pointer}
+    .btn-save{background:#27ae60;color:#fff}
+    .btn-close{background:#eee;color:#555}
+
     @media(max-width:600px){
       .stats{grid-template-columns:1fr}
       .booking-info{grid-template-columns:1fr 1fr}
+      .car-card-admin{flex-direction:column;align-items:stretch}
+      .car-card-admin img{width:100%;height:140px}
+      .car-card-admin .actions{flex-direction:row}
+      .modal-box .two{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -66,7 +100,7 @@
 <div class="login-wrap" id="loginWrap">
   <div class="login-box">
     <h1>DARBAR ADMIN</h1>
-    <p>Login to manage bookings</p>
+    <p>Login to manage bookings & cars</p>
     <input id="email" type="email" placeholder="Admin email" autocomplete="username">
     <input id="password" type="password" placeholder="Password" autocomplete="current-password">
     <button id="loginBtn">LOGIN</button>
@@ -79,19 +113,69 @@
     <div><h1>DARBAR CAR RENTAL</h1><span>ADMIN PANEL</span></div>
     <button class="logout" id="logoutBtn">LOGOUT</button>
   </div>
+  <div class="tabs">
+    <button class="active" data-tab="bookings">📋 BOOKINGS</button>
+    <button data-tab="cars">🚗 CARS</button>
+  </div>
   <div class="content">
-    <div class="stats">
-      <div class="stat"><b id="stTotal">0</b><small>TOTAL BOOKINGS</small></div>
-      <div class="stat"><b id="stNew">0</b><small>NEW / PENDING</small></div>
-      <div class="stat"><b id="stConf">0</b><small>CONFIRMED</small></div>
+
+    <div id="bookingsTab">
+      <div class="stats">
+        <div class="stat"><b id="stTotal">0</b><small>TOTAL BOOKINGS</small></div>
+        <div class="stat"><b id="stNew">0</b><small>NEW / PENDING</small></div>
+        <div class="stat"><b id="stConf">0</b><small>CONFIRMED</small></div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="active" data-f="all">All</button>
+        <button data-f="new">New</button>
+        <button data-f="confirmed">Confirmed</button>
+        <button data-f="cancelled">Cancelled</button>
+      </div>
+      <div id="list"></div>
     </div>
-    <div class="filters" id="filters">
-      <button class="active" data-f="all">All</button>
-      <button data-f="new">New</button>
-      <button data-f="confirmed">Confirmed</button>
-      <button data-f="cancelled">Cancelled</button>
+
+    <div id="carsTab" style="display:none">
+      <button class="car-add" id="addCarBtn">+ ADD NEW CAR</button>
+      <div id="carList"></div>
     </div>
-    <div id="list"></div>
+
+  </div>
+</div>
+
+<!-- CAR MODAL -->
+<div class="modal" id="carModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Add Car</h3>
+    <label>Car Name<input id="cName" placeholder="Swift 2026"></label>
+    <label>Image URL<input id="cImage" placeholder="https://..."></label>
+    <div class="two">
+      <label>Type
+        <select id="cType">
+          <option value="hatchback">Hatchback</option>
+          <option value="sedan">Sedan</option>
+          <option value="suv">SUV</option>
+        </select>
+      </label>
+      <label>Fuel
+        <select id="cFuel">
+          <option value="Petrol">Petrol</option>
+          <option value="Diesel">Diesel</option>
+          <option value="CNG">CNG</option>
+        </select>
+      </label>
+    </div>
+    <div class="two">
+      <label>12hr Price (₹)<input id="cP12" type="number" placeholder="1500"></label>
+      <label>24hr Price (₹)<input id="cP24" type="number" placeholder="2500"></label>
+    </div>
+    <div class="two">
+      <label>Seats<input id="cSeats" type="number" placeholder="5"></label>
+      <label>Tag<input id="cTag" placeholder="CNG / POPULAR / PREMIUM"></label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-save" id="saveCarBtn">SAVE CAR</button>
+      <button class="btn-close" id="closeModalBtn">CANCEL</button>
+    </div>
   </div>
 </div>
 
@@ -99,7 +183,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc }
+import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, addDoc }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -119,11 +203,17 @@ const loginWrap = document.getElementById("loginWrap");
 const dash = document.getElementById("dash");
 const errEl = document.getElementById("err");
 const listEl = document.getElementById("list");
+const carListEl = document.getElementById("carList");
+const carModal = document.getElementById("carModal");
 
 let allBookings = [];
+let allCars = [];
 let currentFilter = "all";
-let unsub = null;
+let unsubBookings = null;
+let unsubCars = null;
+let editingCarId = null;
 
+// ---------- LOGIN ----------
 document.getElementById("loginBtn").addEventListener("click", async () => {
   errEl.textContent = "";
   const email = document.getElementById("email").value.trim();
@@ -144,28 +234,51 @@ onAuthStateChanged(auth, user => {
   if (user) {
     loginWrap.style.display = "none";
     dash.classList.add("show");
-    startListener();
+    startListeners();
   } else {
     loginWrap.style.display = "flex";
     dash.classList.remove("show");
-    if (unsub) { unsub(); unsub = null; }
+    if (unsubBookings) { unsubBookings(); unsubBookings = null; }
+    if (unsubCars) { unsubCars(); unsubCars = null; }
   }
 });
 
 document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-function startListener() {
+// ---------- TABS ----------
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const tab = btn.dataset.tab;
+    document.getElementById("bookingsTab").style.display = tab === "bookings" ? "block" : "none";
+    document.getElementById("carsTab").style.display = tab === "cars" ? "block" : "none";
+  });
+});
+
+// ---------- LISTENERS ----------
+function startListeners() {
   const q = query(collection(db, "bookings"), orderBy("createdAt", "desc"));
-  unsub = onSnapshot(q, snap => {
+  unsubBookings = onSnapshot(q, snap => {
     allBookings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    render();
+    renderBookings();
   }, err => {
     console.error(err);
     listEl.innerHTML = '<div class="empty">Error loading bookings. Check rules.</div>';
   });
+
+  const q2 = query(collection(db, "cars"), orderBy("name"));
+  unsubCars = onSnapshot(q2, snap => {
+    allCars = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderCars();
+  }, err => {
+    console.error(err);
+    carListEl.innerHTML = '<div class="empty">Error loading cars. Check rules.</div>';
+  });
 }
 
-function render() {
+// ---------- BOOKINGS RENDER ----------
+function renderBookings() {
   document.getElementById("stTotal").textContent = allBookings.length;
   document.getElementById("stNew").textContent = allBookings.filter(b => (b.status || "new") === "new").length;
   document.getElementById("stConf").textContent = allBookings.filter(b => b.status === "confirmed").length;
@@ -217,23 +330,19 @@ function render() {
   }).join("");
 
   listEl.querySelectorAll("button[data-act]").forEach(btn => {
-    btn.addEventListener("click", () => handleAction(btn.dataset.id, btn.dataset.act));
+    btn.addEventListener("click", () => handleBookingAction(btn.dataset.id, btn.dataset.act));
   });
 }
 
-async function handleAction(id, act) {
+async function handleBookingAction(id, act) {
   if (act === "delete") {
     if (!confirm("Delete this booking permanently?")) return;
-    try {
-      await deleteDoc(doc(db, "bookings", id));
-    } catch (e) { alert("Delete failed: " + e.message); }
+    try { await deleteDoc(doc(db, "bookings", id)); }
+    catch (e) { alert("Delete failed: " + e.message); }
     return;
   }
-  try {
-    await updateDoc(doc(db, "bookings", id), { status: act });
-  } catch (e) {
-    alert("Update failed: " + e.message);
-  }
+  try { await updateDoc(doc(db, "bookings", id), { status: act }); }
+  catch (e) { alert("Update failed: " + e.message); }
 }
 
 document.querySelectorAll("#filters button").forEach(btn => {
@@ -241,8 +350,109 @@ document.querySelectorAll("#filters button").forEach(btn => {
     document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     currentFilter = btn.dataset.f;
-    render();
+    renderBookings();
   });
+});
+
+// ---------- CARS RENDER ----------
+function renderCars() {
+  if (!allCars.length) {
+    carListEl.innerHTML = '<div class="empty">No cars yet. Add your first car!</div>';
+    return;
+  }
+
+  carListEl.innerHTML = allCars.map(c => `
+    <div class="car-card-admin">
+      <img src="${esc(c.image || "")}" alt="${esc(c.name || "")}" onerror="this.src='https://via.placeholder.com/200x150?text=No+Image'">
+      <div class="info">
+        <h3>${esc(c.name || "-")}</h3>
+        <small>${esc(c.type || "-")} · ${esc(c.fuel || "-")} · ${c.seats || "-"} Seats ${c.tag ? "· " + esc(c.tag) : ""}</small>
+        <div class="price-tag">12hr: ₹${c.price12 || "-"} · 24hr: ₹${c.price24 || "-"}</div>
+      </div>
+      <div class="actions">
+        <button class="btn-edit" data-id="${c.id}" data-act="edit">✏️ Edit</button>
+        <button class="btn-del2" data-id="${c.id}" data-act="delete">🗑️ Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  carListEl.querySelectorAll("button[data-act]").forEach(btn => {
+    btn.addEventListener("click", () => handleCarAction(btn.dataset.id, btn.dataset.act));
+  });
+}
+
+async function handleCarAction(id, act) {
+  if (act === "edit") {
+    const car = allCars.find(c => c.id === id);
+    if (!car) return;
+    editingCarId = id;
+    document.getElementById("modalTitle").textContent = "Edit Car";
+    document.getElementById("cName").value = car.name || "";
+    document.getElementById("cImage").value = car.image || "";
+    document.getElementById("cType").value = car.type || "hatchback";
+    document.getElementById("cFuel").value = car.fuel || "Petrol";
+    document.getElementById("cP12").value = car.price12 || "";
+    document.getElementById("cP24").value = car.price24 || "";
+    document.getElementById("cSeats").value = car.seats || "";
+    document.getElementById("cTag").value = car.tag || "";
+    carModal.classList.add("show");
+    return;
+  }
+
+  if (act === "delete") {
+    if (!confirm("Delete this car permanently?")) return;
+    try { await deleteDoc(doc(db, "cars", id)); }
+    catch (e) { alert("Delete failed: " + e.message); }
+  }
+}
+
+// ---------- ADD/EDIT MODAL ----------
+document.getElementById("addCarBtn").addEventListener("click", () => {
+  editingCarId = null;
+  document.getElementById("modalTitle").textContent = "Add Car";
+  document.getElementById("cName").value = "";
+  document.getElementById("cImage").value = "";
+  document.getElementById("cType").value = "hatchback";
+  document.getElementById("cFuel").value = "Petrol";
+  document.getElementById("cP12").value = "";
+  document.getElementById("cP24").value = "";
+  document.getElementById("cSeats").value = "";
+  document.getElementById("cTag").value = "";
+  carModal.classList.add("show");
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  carModal.classList.remove("show");
+});
+
+document.getElementById("saveCarBtn").addEventListener("click", async () => {
+  const data = {
+    name: document.getElementById("cName").value.trim(),
+    image: document.getElementById("cImage").value.trim(),
+    type: document.getElementById("cType").value,
+    fuel: document.getElementById("cFuel").value,
+    price12: Number(document.getElementById("cP12").value) || 0,
+    price24: Number(document.getElementById("cP24").value) || 0,
+    seats: Number(document.getElementById("cSeats").value) || 5,
+    tag: document.getElementById("cTag").value.trim(),
+    active: true
+  };
+
+  if (!data.name || !data.image) {
+    alert("Car name aur image URL zaruri hai!");
+    return;
+  }
+
+  try {
+    if (editingCarId) {
+      await updateDoc(doc(db, "cars", editingCarId), data);
+    } else {
+      await addDoc(collection(db, "cars"), { ...data, createdAt: Date.now() });
+    }
+    carModal.classList.remove("show");
+  } catch (e) {
+    alert("Save failed: " + e.message);
+  }
 });
 
 function esc(s) {
