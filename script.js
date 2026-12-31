@@ -1,5 +1,5 @@
 // ================== CONFIG ==================
-const WHATSAPP_NUMBER = "919680370991"; // ✅ Final number
+const WHATSAPP_NUMBER = "919680370991";
 
 // ================== FIREBASE ==================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
@@ -12,8 +12,7 @@ const firebaseConfig = {
   projectId: "darbar-car-rental",
   storageBucket: "darbar-car-rental.firebasestorage.app",
   messagingSenderId: "651317434364",
-  appId: "1:651317434364:web:bbd70665a151ee37cb0479",
-  measurementId: "G-Z6TZBQZ4RS"
+  appId: "1:651317434364:web:bbd70665a151ee37cb0479"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -49,12 +48,14 @@ document.querySelectorAll(".book-car").forEach(button => {
 
 // ================== DATE VALIDATION ==================
 const today = new Date().toISOString().split("T")[0];
-document.getElementById("pickup").min = today;
-document.getElementById("return").min = today;
-document.getElementById("pickup").addEventListener("change", e => {
-  document.getElementById("return").min = e.target.value;
-  if (document.getElementById("return").value && document.getElementById("return").value < e.target.value) {
-    document.getElementById("return").value = e.target.value;
+const pickupEl = document.getElementById("pickup");
+const returnEl = document.getElementById("return");
+pickupEl.min = today;
+returnEl.min = today;
+pickupEl.addEventListener("change", e => {
+  returnEl.min = e.target.value;
+  if (returnEl.value && returnEl.value < e.target.value) {
+    returnEl.value = e.target.value;
   }
 });
 
@@ -63,7 +64,6 @@ const form = document.getElementById("bookingForm");
 if (form) {
   form.addEventListener("submit", async e => {
     e.preventDefault();
-
     if (!form.reportValidity()) return;
 
     const f = new FormData(form);
@@ -80,7 +80,6 @@ if (form) {
       createdAt: serverTimestamp()
     };
 
-    // Date check
     if (new Date(booking.return) <= new Date(booking.pickup)) {
       alert("❌ Return date, Pickup date ke baad honi chahiye!");
       return;
@@ -91,7 +90,6 @@ if (form) {
     btn.disabled = true;
     btn.innerHTML = "Sending...";
 
-    // 1) Save to Firestore
     try {
       await addDoc(collection(db, "bookings"), booking);
     } catch (err) {
@@ -102,7 +100,6 @@ if (form) {
       return;
     }
 
-    // 2) WhatsApp message
     const msg = [
       "🚗 *DARBAR CAR RENTAL - BOOKING ENQUIRY*",
       "",
@@ -120,7 +117,6 @@ if (form) {
 
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
 
-    // 3) Telegram (optional, PHP server)
     try {
       await fetch("notify.php", {
         method: "POST",
