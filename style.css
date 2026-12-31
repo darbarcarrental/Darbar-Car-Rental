@@ -118,7 +118,32 @@ input:focus,select:focus,textarea:focus{border-color:#bd984f}
   border-color:#c6a05a;
   background:#20201c;
 }
-.contact-icon{font-size:32px;margin-bottom:14px}
+.contact-icon{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:16px;
+  background:#252420;
+  color:#c6a05a;
+  border:1px solid #3a3830;
+}
+.contact-icon svg{
+  width:30px;
+  height:30px;
+}
+.wa-card .contact-icon{
+  background:#0e2e1b;
+  color:#25D366;
+  border-color:#25D36644;
+}
+.insta-card .contact-icon{
+  background:#2e0e19;
+  color:#E1306C;
+  border-color:#E1306C44;
+}
 .contact-card h3{font:700 20px 'Playfair Display';margin:0 0 8px;color:#fff}
 .contact-card p{font-size:12px;color:#c6a05a;margin:0 0 18px;word-break:break-word}
 .contact-btn{
@@ -130,8 +155,6 @@ input:focus,select:focus,textarea:focus{border-color:#bd984f}
 .contact-card:hover .contact-btn{
   background:#c6a05a;color:#11110f;
 }
-.wa-card .contact-icon{color:#25D366}
-.insta-card .contact-icon{color:#E1306C}
 
 .final-cta{text-align:center;background:#11110f;color:white;padding:75px 20px;border-top:1px solid #222}
 .final-cta h2{margin:15px 0 30px}
