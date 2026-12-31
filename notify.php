@@ -1,68 +1,68 @@
 <?php
-header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: no-store');
+header('Content-Type: application/json');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
 
-require_once __DIR__ . '/config.php';
-
-function respond($status, $message) {
-    http_response_code($status);
-    echo json_encode(['ok' => $status >= 200 && $status < 300, 'message' => $message]);
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
     exit;
 }
 
+require_once 'config.php';
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    respond(405, 'Method not allowed');
-}
-if (!defined('TELEGRAM_BOT_TOKEN') || TELEGRAM_BOT_TOKEN === 'PASTE_YOUR_NEW_BOT_TOKEN_HERE') {
-    respond(503, 'Telegram bot token has not been configured on the server.');
-}
-$raw = file_get_contents('php://input');
-$data = json_decode($raw, true);
-if (!is_array($data)) respond(400, 'Invalid request.');
-
-$fields = ['name','phone','carType','car','pickup','return','location','details'];
-foreach ($fields as $field) {
-    if (!isset($data[$field]) || !is_scalar($data[$field])) $data[$field] = '';
-    $data[$field] = trim((string)$data[$field]);
-    $data[$field] = mb_substr($data[$field], 0, 500);
-}
-if ($data['name'] === '' || $data['phone'] === '' || $data['pickup'] === '' || $data['return'] === '') {
-    respond(422, 'Please provide name, phone and travel dates.');
+    http_response_code(405);
+    echo json_encode(['ok' => false, 'message' => 'Method not allowed']);
+    exit;
 }
 
-$text = "🚘 DARBAR CAR RENTAL - NEW BOOKING\n\n"
-      . "Name: {$data['name']}\n"
-      . "Phone: {$data['phone']}\n"
-      . "Booking type: {$data['carType']}\n"
-      . "Car: {$data['car']}\n"
-      . "Pickup: {$data['pickup']}\n"
-      . "Return: {$data['return']}\n"
-      . "Pickup location: {$data['location']}\n"
-      . "Trip details: {$data['details']}\n\n"
-      . "Status: Enquiry received - confirmation pending.";
+$data = json_decode(file_get_contents('php://input'), true);
+if (!$data) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'message' => 'Invalid JSON']);
+    exit;
+}
 
-$url = 'https://api.telegram.org/bot' . TELEGRAM_BOT_TOKEN . '/sendMessage';
-$payload = json_encode([
+$name = $data['name'] ?? '-';
+$phone = $data['phone'] ?? '-';
+$carType = $data['carType'] ?? '-';
+$car = $data['car'] ?? '-';
+$pickup = $data['pickup'] ?? '-';
+$return = $data['return'] ?? '-';
+$location = $data['location'] ?? '-';
+$details = $data['details'] ?? '-';
+
+$message = "🚗 *DARBAR CAR RENTAL — NEW BOOKING*\n\n";
+$message .= "👤 *Name:* $name\n";
+$message .= "📞 *Phone:* $phone\n";
+$message .= "🎫 *Type:* $carType\n";
+$message .= "🚘 *Car:* $car\n";
+$message .= "📅 *Pickup:* $pickup\n";
+$message .= "📅 *Return:* $return\n";
+$message .= "📍 *Location:* $location\n";
+$message .= "📝 *Details:* $details\n";
+
+$url = "https://api.telegram.org/bot" . TELEGRAM_BOT_TOKEN . "/sendMessage";
+$postData = [
     'chat_id' => TELEGRAM_CHAT_ID,
-    'text' => $text
-]);
+    'text' => $message,
+    'parse_mode' => 'Markdown'
+];
 
-$ch = curl_init($url);
-curl_setopt_array($ch, [
-    CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => $payload,
-    CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_CONNECTTIMEOUT => 8,
-    CURLOPT_TIMEOUT => 15
-]);
-$result = curl_exec($ch);
-$curlError = curl_error($ch);
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, $url);
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($postData));
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+$response = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
 
-if ($result === false) respond(502, 'Telegram connection failed: ' . $curlError);
-$decoded = json_decode($result, true);
-if ($httpCode !== 200 || empty($decoded['ok'])) respond(502, 'Telegram rejected the notification. Check the new bot token and chat ID.');
-respond(200, 'Telegram notification sent.');
+if ($httpCode === 200) {
+    echo json_encode(['ok' => true, 'message' => 'Sent']);
+} else {
+    echo json_encode(['ok' => false, 'message' => 'Telegram API error', 'response' => $response]);
+}
 ?>
