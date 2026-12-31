@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Seed Cars</title>
+  <style>
+    body{font-family:sans-serif;padding:30px;background:#f5f3ee;color:#171715}
+    button{padding:14px 25px;background:#171715;color:#c6a05a;border:0;font-weight:700;cursor:pointer;font-size:14px}
+    #log{margin-top:20px;font-size:13px;line-height:1.8}
+    .ok{color:#27ae60}
+    .err{color:#c0392b}
+  </style>
+</head>
+<body>
+  <h2>DARBAR — Add Cars to Firestore</h2>
+  <p>इस बटन को एक बार दबाओ। 12 गाड़ियाँ Firestore में add हो जाएँगी।</p>
+  <button id="seedBtn">🚗 ADD 12 CARS TO FIRESTORE</button>
+  <div id="log"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc }
+  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBXr7CMeZny2AuSpedOqPCxTP7kkx8dyf4",
+  authDomain: "darbar-car-rental.firebaseapp.com",
+  projectId: "darbar-car-rental",
+  storageBucket: "darbar-car-rental.firebasestorage.app",
+  messagingSenderId: "651317434364",
+  appId: "1:651317434364:web:bbd70665a151ee37cb0479"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const log = document.getElementById("log");
+
+const cars = [
+  { name: "Swift (2026)", type: "hatchback", fuel: "Petrol", seats: 5, price12: 1500, price24: 2500, tag: "POPULAR", image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Swift CNG (2026)", type: "hatchback", fuel: "CNG", seats: 5, price12: 1700, price24: 2700, tag: "CNG", image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85" },
+  { name: "i20 (2026)", type: "hatchback", fuel: "Petrol", seats: 5, price12: 1800, price24: 2700, tag: "PREMIUM", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Venue Sunroof (2026)", type: "suv", fuel: "Petrol", seats: 5, price12: 1900, price24: 3200, tag: "SUNROOF", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Baleno (2026)", type: "hatchback", fuel: "Petrol", seats: 5, price12: 1500, price24: 2500, tag: "", image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Thar (2026)", type: "suv", fuel: "Diesel", seats: 4, price12: 3100, price24: 5100, tag: "PREMIUM", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Scorpio Classic (2026)", type: "suv", fuel: "Diesel", seats: 7, price12: 4000, price24: 5000, tag: "POPULAR", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Scorpio N (2026)", type: "suv", fuel: "Diesel", seats: 7, price12: 4500, price24: 7000, tag: "PREMIUM", image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Verna (2026)", type: "sedan", fuel: "Petrol", seats: 5, price12: 3000, price24: 4500, tag: "PREMIUM", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Ertiga (2026)", type: "suv", fuel: "CNG", seats: 7, price12: 3000, price24: 4500, tag: "FAMILY", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Tharox Modified (2026)", type: "suv", fuel: "Diesel", seats: 7, price12: 5000, price24: 7000, tag: "PREMIUM", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85" },
+  { name: "Fronx (2026)", type: "suv", fuel: "Petrol", seats: 5, price12: 1900, price24: 3200, tag: "POPULAR", image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=85" }
+];
+
+document.getElementById("seedBtn").addEventListener("click", async () => {
+  log.innerHTML = "⏳ Adding cars...";
+
+  // पहले पुरानी cars delete करो (ताकि duplicate न हो)
+  try {
+    const old = await getDocs(collection(db, "cars"));
+    for (const d of old.docs) {
+      await deleteDoc(doc(db, "cars", d.id));
+    }
+  } catch (e) {
+    log.innerHTML += `<div class="err">Purani cars delete nahi hui (rules check karo): ${e.message}</div>`;
+    return;
+  }
+
+  let okCount = 0;
+  for (const car of cars) {
+    try {
+      await addDoc(collection(db, "cars"), { ...car, active: true, createdAt: Date.now() });
+      okCount++;
+      log.innerHTML = `⏳ Adding... ${okCount} / ${cars.length}`;
+    } catch (e) {
+      log.innerHTML += `<div class="err">Error: ${car.name} — ${e.message}</div>`;
+    }
+  }
+
+  log.innerHTML = `<div class="ok">✅ ${okCount} / ${cars.length} cars added successfully!</div>`;
+});
+</script>
+</body>
+</html>
