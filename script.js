@@ -7,7 +7,7 @@ import { getFirestore, collection, addDoc, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBXz7CNeZxyZauSped0gPcXTP7kks8dyf4",
+  apiKey: "AIzaSyBXz7CNeZny2AuSped0QpCxTP7kks8dyf4",
   authDomain: "darbar-car-rental.firebaseapp.com",
   projectId: "darbar-car-rental",
   storageBucket: "darbar-car-rental.firebasestorage.app",
