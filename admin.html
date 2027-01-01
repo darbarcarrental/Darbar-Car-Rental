@@ -297,7 +297,8 @@ function renderBookings() {
   }
 
   listEl.innerHTML = filtered.map(b => {
-    const status = b.status || "new";
+    // ✅ XSS Fix: status ko whitelist se validate karo
+    const status = ["new","confirmed","cancelled"].includes(b.status) ? b.status : "new";
     const name = esc(b.name || "-");
     const phone = esc(b.phone || "-");
     const waNum = (b.phone || "").replace(/\D/g, "");
