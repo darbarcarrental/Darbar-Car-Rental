@@ -34,11 +34,16 @@ const heroCars = document.querySelectorAll(".hero-car");
 let currentCar = 0;
 
 if (heroCars.length > 0) {
+  heroCars.forEach((c, i) => {
+    if (i === 0) c.classList.add("active");
+    else c.classList.remove("active");
+  });
+
   setInterval(() => {
     heroCars[currentCar].classList.remove("active");
     currentCar = (currentCar + 1) % heroCars.length;
     heroCars[currentCar].classList.add("active");
-  }, 4000);
+  }, 3000); // हर 3 सेकंड में बदले
 }
 
 // ================== FILTERS ==================
