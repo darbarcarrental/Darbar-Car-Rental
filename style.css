@@ -19,36 +19,72 @@ nav a:hover{color:#d7b36e}
 .nav-cta{border:1px solid #b99350;padding:12px 19px;color:#e1c184}
 .menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
 
-/* ================= HERO WITH ROYAL BG + CAR SLIDER ================= */
+/* ================= HERO WITH ORIGINAL BG + CAR SLIDER ================= */
 .hero{
-  min-height:650px;position:relative;color:white;display:flex;align-items:center;
-  padding:70px 10%;overflow:hidden;
-  background:#0b0b0a url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+  min-height:650px;
+  position:relative;
+  color:white;
+  display:flex;
+  align-items:center;
+  padding:70px 10%;
+  overflow:hidden;
+  background:#171715 url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
 }
-.hero-bg{position:absolute;inset:0;background:rgba(8,8,7,.88);z-index:0}
+
+.hero-bg{display:none}
+
 .hero-shade{
-  position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(8,8,7,.95) 0%,rgba(8,8,7,.85) 45%,rgba(8,8,7,.55) 100%);
+  position:absolute;
+  inset:0;
   z-index:1;
+  background:linear-gradient(90deg, rgba(8,8,7,.94) 0%, rgba(8,8,7,.73) 43%, rgba(8,8,7,.08) 100%);
 }
+
 .hero-content{position:relative;z-index:3;max-width:600px}
+
 .hero-bottom{
-  position:absolute;z-index:3;bottom:25px;right:8%;
-  display:flex;gap:30px;color:#c6c2b8;font-size:9px;letter-spacing:2px;
+  position:absolute;
+  z-index:3;
+  bottom:25px;
+  right:8%;
+  display:flex;
+  gap:30px;
+  color:#c6c2b8;
+  font-size:9px;
+  letter-spacing:2px;
 }
 
 .hero-car-slider{
-  position:absolute;right:4%;top:50%;transform:translateY(-50%);
-  width:55%;max-width:720px;height:440px;z-index:2;
-  display:flex;align-items:center;justify-content:center;pointer-events:none;
+  position:absolute;
+  right:4%;
+  top:50%;
+  transform:translateY(-50%);
+  width:55%;
+  max-width:720px;
+  height:440px;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
 }
+
 .hero-car{
-  position:absolute;max-width:100%;max-height:100%;object-fit:contain;
-  opacity:0;transform:translateX(60px) scale(.96);
-  transition:opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+  position:absolute;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  opacity:0;
+  transform:translateX(60px) scale(.96);
+  transition:opacity .8s ease-in-out, transform .8s ease-in-out;
   filter:drop-shadow(0 25px 45px rgba(0,0,0,.85));
+  will-change:opacity, transform;
 }
-.hero-car.active{opacity:1;transform:translateX(0) scale(1)}
+
+.hero-car.active{
+  opacity:1;
+  transform:translateX(0) scale(1);
+}
 
 .eyebrow,.mini-label{font-size:10px;letter-spacing:3px;color:#c9a45d;font-weight:700}
 .hero h1{font:800 clamp(48px,7vw,86px)/.99 'Playfair Display',serif;letter-spacing:-2px;margin:25px 0}
