@@ -266,6 +266,7 @@ document.getElementById("googleLoginBtn").addEventListener("click", async () => 
     if (result.user.email !== ADMIN_EMAIL) {
       await signOut(auth);
       errEl.textContent = "❌ Invalid user! Only admin account allowed.";
+      return;
     }
   } catch (e) {
     errEl.textContent = "Google login failed: " + (e.code || "Check popup block");
@@ -275,9 +276,11 @@ document.getElementById("googleLoginBtn").addEventListener("click", async () => 
 // ---------- AUTH STATE ----------
 onAuthStateChanged(auth, user => {
   if (user) {
-    // ✅ सिर्फ Admin email को अंदर आने दो
+    // ✅ सिर्फ admin email को अंदर आने दो
     if (user.email !== ADMIN_EMAIL) {
       signOut(auth);
+      loginWrap.style.display = "flex";
+      dash.classList.remove("show");
       errEl.textContent = "❌ Invalid user! Only admin account allowed.";
       return;
     }
