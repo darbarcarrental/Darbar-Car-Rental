@@ -33,7 +33,7 @@ IMPORTANT
 
 
 WHATSAPP + TELEGRAM BOOKING ALERTS
-1. WhatsApp destination is already set to DARBAR CAR RENTAL: +91 63756 92448.
+1. WhatsApp destination is already set to DARBAR CAR RENTAL: +91 9876543210.
 2. Telegram notification uses notify.php. The bot token is NOT included in this ZIP.
 3. IMPORTANT: Since the previously shared token was exposed, open Telegram and use @BotFather to revoke it and generate a NEW bot token.
 4. Upload index.html, style.css, script.js, notify.php and config.php to PHP-enabled hosting.
