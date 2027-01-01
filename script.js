@@ -196,7 +196,7 @@ if (form) {
       alert("Popup block ho gaya. Neeche diye gaye green button par click karke WhatsApp kholo.");
     } else {
       form.reset();
-      alert("✅ Enquiry bhej di gayi! WhatsApp me message samajh nahi aaya?");
+      alert("✅ Enquiry bhej di gayi! WhatsApp me message send karo.");
     }
 
     btn.disabled = false;
