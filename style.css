@@ -19,7 +19,7 @@ nav a:hover{color:#d7b36e}
 .nav-cta{border:1px solid #b99350;padding:12px 19px;color:#e1c184}
 .menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
 
-/* ================= HERO WITH ORIGINAL BG + CAR SLIDER ================= */
+/* ================= HERO WITH CLEAN ROAD BG + MOVING CAR SLIDER ================= */
 .hero{
   min-height:650px;
   position:relative;
@@ -28,7 +28,10 @@ nav a:hover{color:#d7b36e}
   align-items:center;
   padding:70px 10%;
   overflow:hidden;
-  background:#171715 url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+  /* Clean dark road background — koi fixed car nahi */
+  background:
+    radial-gradient(ellipse at 75% 60%, rgba(55,55,52,.55) 0%, rgba(10,10,9,.98) 65%),
+    linear-gradient(180deg, #080807 0%, #171715 45%, #0b0b0a 100%);
 }
 
 .hero-bg{display:none}
@@ -37,7 +40,7 @@ nav a:hover{color:#d7b36e}
   position:absolute;
   inset:0;
   z-index:1;
-  background:linear-gradient(90deg, rgba(8,8,7,.94) 0%, rgba(8,8,7,.73) 43%, rgba(8,8,7,.08) 100%);
+  background:linear-gradient(90deg, rgba(8,8,7,.95) 0%, rgba(8,8,7,.78) 45%, rgba(8,8,7,.15) 100%);
 }
 
 .hero-content{position:relative;z-index:3;max-width:600px}
@@ -54,36 +57,87 @@ nav a:hover{color:#d7b36e}
   letter-spacing:2px;
 }
 
+/* ==== MOVING CAR SLIDER (ek ke piche ek) ==== */
 .hero-car-slider{
   position:absolute;
-  right:4%;
+  right:0;
   top:50%;
   transform:translateY(-50%);
-  width:55%;
-  max-width:720px;
-  height:440px;
+  width:68%;
+  max-width:950px;
+  height:460px;
   z-index:2;
-  display:flex;
-  align-items:center;
-  justify-content:center;
   pointer-events:none;
+  overflow:hidden;
+}
+
+/* Road lane line */
+.hero-car-slider::before{
+  content:"";
+  position:absolute;
+  bottom:14%;
+  left:0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  z-index:0;
+}
+/* Road shadow gradient */
+.hero-car-slider::after{
+  content:"";
+  position:absolute;
+  bottom:10%;
+  left:0;
+  width:100%;
+  height:40px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,.55));
+  z-index:0;
 }
 
 .hero-car{
   position:absolute;
+  top:50%;
+  right:0;
   max-width:100%;
-  max-height:100%;
+  max-height:78%;
+  width:auto;
+  height:auto;
   object-fit:contain;
   opacity:0;
-  transform:translateX(60px) scale(.96);
-  transition:opacity .8s ease-in-out, transform .8s ease-in-out;
-  filter:drop-shadow(0 25px 45px rgba(0,0,0,.85));
-  will-change:opacity, transform;
+  transform:translate(130%, -50%) scale(.9);
+  animation:driveIn 12s linear infinite;
+  filter:drop-shadow(0 30px 22px rgba(0,0,0,.9));
+  will-change:transform, opacity;
 }
 
-.hero-car.active{
-  opacity:1;
-  transform:translateX(0) scale(1);
+/* Har car 2 sec ke gap par — ek ke piche ek */
+.hero-car:nth-child(1){animation-delay:0s}
+.hero-car:nth-child(2){animation-delay:2s}
+.hero-car:nth-child(3){animation-delay:4s}
+.hero-car:nth-child(4){animation-delay:6s}
+.hero-car:nth-child(5){animation-delay:8s}
+.hero-car:nth-child(6){animation-delay:10s}
+
+@keyframes driveIn{
+  0%{
+    opacity:0;
+    transform:translate(130%, -50%) scale(.9);
+  }
+  10%{
+    opacity:1;
+  }
+  38%{
+    opacity:1;
+    transform:translate(0%, -50%) scale(1);
+  }
+  68%{
+    opacity:1;
+    transform:translate(-50%, -50%) scale(1.03);
+  }
+  100%{
+    opacity:0;
+    transform:translate(-130%, -50%) scale(1.06);
+  }
 }
 
 .eyebrow,.mini-label{font-size:10px;letter-spacing:3px;color:#c9a45d;font-weight:700}
@@ -191,7 +245,7 @@ footer>a:last-child{color:#d4b16e}
   .terms-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:900px){
-  .hero-car-slider{width:70%;right:0;height:350px;opacity:0.45}
+  .hero-car-slider{width:80%;height:360px;opacity:0.55}
 }
 @media(max-width:650px){
   .header{height:70px;padding:0 5%}
@@ -200,7 +254,7 @@ footer>a:last-child{color:#d4b16e}
   nav{display:none;position:absolute;top:70px;left:0;right:0;background:#111;padding:20px 7%;flex-direction:column;align-items:flex-start;gap:20px}
   nav.open{display:flex}
   .hero{min-height:600px;padding:60px 7%;background-position:60% center}
-  .hero-car-slider{width:85%;height:300px;right:-10%;opacity:0.3}
+  .hero-car-slider{width:95%;height:300px;right:-15%;opacity:0.5}
   .hero-bottom{left:7%;right:auto;gap:16px}
   .booking-strip{padding:28px 7%;gap:15px}
   .booking-strip h2{font-size:21px}
