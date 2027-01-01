@@ -58,6 +58,43 @@
     }
     .hero-sell .btn-buy:hover{background:#1da851}
 
+    /* ================= DEMO LINKS ================= */
+    .demo-links{
+      background:#171715;
+      padding:30px 7%;
+      text-align:center;
+      border-bottom:1px solid #2b2a25;
+    }
+    .demo-links h3{
+      color:#cba65e;
+      font-size:12px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:15px;
+    }
+    .demo-buttons{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+    .demo-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#252420;
+      color:#fff;
+      padding:12px 24px;
+      border:1px solid #3a3830;
+      font-size:13px;
+      font-weight:600;
+      transition:.2s;
+    }
+    .demo-btn:hover{
+      border-color:#c6a05a;
+      color:#c6a05a;
+    }
+
     /* ================= FEATURES ================= */
     .features{
       padding:70px 7%;
@@ -111,11 +148,25 @@
       max-width:1000px;
       margin:0 auto;
     }
-    .shots-grid img{
-      width:100%;
+    .shot-card{
+      background:#fff;
+      padding:10px;
       border-radius:6px;
-      box-shadow:0 8px 25px rgba(0,0,0,.15);
-      border:3px solid #fff;
+      box-shadow:0 8px 25px rgba(0,0,0,.1);
+    }
+    .shot-card img{
+      width:100%;
+      display:block;
+      border-radius:4px;
+    }
+    .shot-card p{
+      font-size:12px;
+      color:#555;
+      margin:12px 0 5px;
+      font-weight:600;
+      text-align:center;
+      text-transform:uppercase;
+      letter-spacing:1px;
     }
 
     /* ================= TECH STACK ================= */
@@ -301,6 +352,19 @@
   </a>
 </section>
 
+<!-- ================= DEMO LINKS ================= -->
+<section class="demo-links">
+  <h3>🔗 Live Preview</h3>
+  <div class="demo-buttons">
+    <a class="demo-btn" href="https://darbarcarrental.github.io/Darbar-Car-Rental" target="_blank">
+      🌐 Demo Website
+    </a>
+    <a class="demo-btn" href="https://darbarcarrental.github.io/Darbar-Car-Rental/admin.html" target="_blank">
+      🔐 Admin Dashboard
+    </a>
+  </div>
+</section>
+
 <!-- ================= FEATURES ================= -->
 <section class="features">
   <h2>✨ What's <em>Inside</em></h2>
@@ -356,12 +420,24 @@
 <!-- ================= SCREENSHOTS ================= -->
 <section class="screenshots">
   <h2>📸 <em>Screenshots</em></h2>
-  <p>असली वेबसाइट की झलक</p>
+  <p>असली वेबसाइट के स्क्रीनशॉट्स</p>
   <div class="shots-grid">
-    <img src="https://i.ibb.co/MxKHZ0Q6/1798779454370.png" alt="Hero">
-    <img src="https://i.ibb.co/BHzYP9fr/IMG-20261231-WA0036.jpg" alt="Fleet">
-    <img src="https://i.ibb.co/FqnZmhF8/1798779452181.png" alt="Booking">
-    <img src="https://i.ibb.co/5VR1ZsZ/1798779451064.png" alt="Admin">
+    <div class="shot-card">
+      <img src="https://i.ibb.co/MD1xf8kq/IMG-20270101-201653.jpg" alt="Homepage Hero">
+      <p>Homepage Hero</p>
+    </div>
+    <div class="shot-card">
+      <img src="https://i.ibb.co/ynF6GswP/IMG-20270101-201705.jpg" alt="Our Fleet">
+      <p>Our Fleet</p>
+    </div>
+    <div class="shot-card">
+      <img src="https://i.ibb.co/GQ6KDb5W/IMG-20270101-201716.jpg" alt="Booking System">
+      <p>Booking System</p>
+    </div>
+    <div class="shot-card">
+      <img src="https://i.ibb.co/3mdXWF3F/IMG-20270101-201726.jpg" alt="Contact & Footer">
+      <p>Contact & Footer</p>
+    </div>
   </div>
 </section>
 
