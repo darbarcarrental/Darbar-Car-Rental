@@ -29,8 +29,8 @@ if (menuToggle && nav) {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// NOTE: Hero car slider animation ab CSS (@keyframes driveIn) se chal raha hai.
-// Purana JS slider code hata diya gaya hai taaki conflict na ho.
+// NOTE: Hero car slider animation ab CSS (@keyframes driveIn) se ek-ke-baad-ek chal rahi hai.
+// Purana JS setInterval slider code hata diya gaya hai taaki koi conflict na ho.
 
 // ================== FILTERS ==================
 document.querySelectorAll(".filter").forEach(button => {
