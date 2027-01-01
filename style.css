@@ -5,24 +5,11 @@ a{color:inherit;text-decoration:none}
 
 /* ================= ROYAL LOGO ================= */
 .brand-mark{
-  width:52px;
-  height:52px;
-  border:none;
-  transform:none;
-  background:transparent;
-  padding:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  flex-shrink:0;
+  width:52px;height:52px;border:none;transform:none;background:transparent;
+  padding:0;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;flex-shrink:0;
 }
-.brand-mark img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-}
+.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
 
 .header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#10100f;color:#fff;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:2px;font-size:14px}
@@ -32,9 +19,37 @@ nav a:hover{color:#d7b36e}
 .nav-cta{border:1px solid #b99350;padding:12px 19px;color:#e1c184}
 .menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
 
-.hero{min-height:650px;background:#171715 url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;position:relative;color:white;display:flex;align-items:center;padding:70px 10%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,7,.94) 0%,rgba(8,8,7,.73) 43%,rgba(8,8,7,.08) 100%)}
-.hero-content{position:relative;max-width:600px}
+/* ================= HERO WITH ROYAL BG + CAR SLIDER ================= */
+.hero{
+  min-height:650px;position:relative;color:white;display:flex;align-items:center;
+  padding:70px 10%;overflow:hidden;
+  background:#0b0b0a url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+}
+.hero-bg{position:absolute;inset:0;background:rgba(8,8,7,.88);z-index:0}
+.hero-shade{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(8,8,7,.95) 0%,rgba(8,8,7,.85) 45%,rgba(8,8,7,.55) 100%);
+  z-index:1;
+}
+.hero-content{position:relative;z-index:3;max-width:600px}
+.hero-bottom{
+  position:absolute;z-index:3;bottom:25px;right:8%;
+  display:flex;gap:30px;color:#c6c2b8;font-size:9px;letter-spacing:2px;
+}
+
+.hero-car-slider{
+  position:absolute;right:4%;top:50%;transform:translateY(-50%);
+  width:55%;max-width:720px;height:440px;z-index:2;
+  display:flex;align-items:center;justify-content:center;pointer-events:none;
+}
+.hero-car{
+  position:absolute;max-width:100%;max-height:100%;object-fit:contain;
+  opacity:0;transform:translateX(60px) scale(.96);
+  transition:opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+  filter:drop-shadow(0 25px 45px rgba(0,0,0,.85));
+}
+.hero-car.active{opacity:1;transform:translateX(0) scale(1)}
+
 .eyebrow,.mini-label{font-size:10px;letter-spacing:3px;color:#c9a45d;font-weight:700}
 .hero h1{font:800 clamp(48px,7vw,86px)/.99 'Playfair Display',serif;letter-spacing:-2px;margin:25px 0}
 .hero h1 em,h2 em{font-style:normal;color:#cba65e}
@@ -47,7 +62,6 @@ nav a:hover{color:#d7b36e}
 .text-link{font-size:11px;color:#eee}
 .hero-note{margin-top:80px;font-size:9px;letter-spacing:2px;color:#c9c6be}
 .dot{display:inline-block;width:7px;height:7px;background:#c6a05a;border-radius:50%;margin-right:10px}
-.hero-bottom{position:absolute;bottom:25px;right:8%;display:flex;gap:30px;color:#c6c2b8;font-size:9px;letter-spacing:2px}
 
 .booking-strip{background:#c6a05a;padding:34px 10%;display:flex;align-items:center;justify-content:space-between}
 .booking-strip h2{font:700 27px 'Playfair Display';margin:7px 0 0}
@@ -97,45 +111,6 @@ input:focus,select:focus,textarea:focus{border-color:#bd984f}
 .submit-btn{width:100%;margin-top:12px}
 .form-small{font-size:9px;color:#999;line-height:1.6}
 
-/* ================= TERMS & RULES SECTION ================= */
-.terms-section{
-  background:#0d0d0b;
-  color:#fff;
-  padding:90px 9%;
-  border-top:1px solid #1f1e1a;
-}
-.terms-inner{max-width:1150px;margin:0 auto}
-.terms-heading{text-align:center;max-width:650px;margin:0 auto 55px}
-.terms-heading p:not(.eyebrow){color:#aaa79f;font-size:13px;line-height:1.8}
-.terms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.terms-card{
-  background:#171715;
-  border:1px solid #2b2a25;
-  padding:26px 24px;
-  transition:all .3s;
-}
-.terms-card:hover{border-color:#c6a05a;transform:translateY(-4px)}
-.terms-icon{
-  width:52px;height:52px;border-radius:50%;
-  background:#252420;border:1px solid #3a3830;
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:16px;overflow:hidden;
-}
-.terms-icon img{width:32px;height:32px;object-fit:contain}
-.terms-card h3{font:700 19px 'Playfair Display';margin:0 0 12px;color:#d8b26a}
-.terms-card ul{list-style:none;padding:0;margin:0}
-.terms-card li{
-  font-size:12px;color:#c8c5bc;line-height:1.7;
-  padding-left:16px;position:relative;margin-bottom:6px;
-}
-.terms-card li::before{
-  content:"•";position:absolute;left:0;color:#c6a05a;font-weight:700;
-}
-.terms-note{
-  text-align:center;font-size:11px;color:#88857c;
-  margin-top:35px;line-height:1.7;
-}
-
 /* ================= CONTACT SECTION ================= */
 .contact-section{background:#11110f;color:#fff;padding:90px 9%}
 .contact-inner{max-width:1150px;margin:0 auto}
@@ -169,7 +144,7 @@ input:focus,select:focus,textarea:focus{border-color:#bd984f}
 
 footer{background:#0b0b0a;color:#aaa;padding:28px 7%;display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:1px;flex-wrap:wrap;gap:15px}
 footer .brand{color:#fff}
-.footer-social{display:flex;gap:18px;font-size:10px}
+.footer-social{display:flex;gap:18px;font-size:10px;flex-wrap:wrap}
 .footer-social a:hover{color:#c6a05a}
 footer>a:last-child{color:#d4b16e}
 
@@ -179,6 +154,9 @@ footer>a:last-child{color:#d4b16e}
   .contact-grid{grid-template-columns:repeat(2,1fr)}
   .terms-grid{grid-template-columns:repeat(2,1fr)}
 }
+@media(max-width:900px){
+  .hero-car-slider{width:70%;right:0;height:350px;opacity:0.45}
+}
 @media(max-width:650px){
   .header{height:70px;padding:0 5%}
   .brand-mark{width:44px;height:44px}
@@ -186,7 +164,7 @@ footer>a:last-child{color:#d4b16e}
   nav{display:none;position:absolute;top:70px;left:0;right:0;background:#111;padding:20px 7%;flex-direction:column;align-items:flex-start;gap:20px}
   nav.open{display:flex}
   .hero{min-height:600px;padding:60px 7%;background-position:60% center}
-  .hero-shade{background:linear-gradient(90deg,rgba(8,8,7,.92),rgba(8,8,7,.55))}
+  .hero-car-slider{width:85%;height:300px;right:-10%;opacity:0.3}
   .hero-bottom{left:7%;right:auto;gap:16px}
   .booking-strip{padding:28px 7%;gap:15px}
   .booking-strip h2{font-size:21px}
@@ -200,8 +178,6 @@ footer>a:last-child{color:#d4b16e}
   .booking-section{grid-template-columns:1fr;gap:35px}
   .booking-form{padding:22px}
   .two-col{grid-template-columns:1fr;gap:0}
-  .terms-section{padding:70px 6%}
-  .terms-grid{grid-template-columns:1fr}
   .contact-section{padding:70px 6%}
   .contact-grid{grid-template-columns:1fr}
   footer{flex-direction:column;text-align:center}
