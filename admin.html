@@ -19,7 +19,7 @@
     .login-box input:focus{border-color:#c6a05a}
     .login-box button{width:100%;padding:14px;background:#171715;color:#c6a05a;border:0;font-weight:700;letter-spacing:1px;font-size:12px;cursor:pointer}
     .login-box button:hover{background:#c6a05a;color:#171715}
-    .err{color:#c0392b;font-size:12px;margin-top:12px;min-height:18px}
+    .err{color:#c0392b;font-size:12px;margin-top:12px;min-height:18px;text-align:center;font-weight:600}
     .admin-logo{text-align:center;margin-bottom:15px}
     .admin-logo img{width:100px;height:100px;object-fit:contain}
     .or-divider{text-align:center;color:#aaa;font-size:11px;margin:14px 0;letter-spacing:1px}
@@ -224,6 +224,8 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const ADMIN_EMAIL = "darbarcarrental@gmail.com";
+
 const loginWrap = document.getElementById("loginWrap");
 const dash = document.getElementById("dash");
 const errEl = document.getElementById("err");
@@ -238,6 +240,7 @@ let unsubBookings = null;
 let unsubCars = null;
 let editingCarId = null;
 
+// ---------- EMAIL/PASSWORD LOGIN ----------
 document.getElementById("loginBtn").addEventListener("click", async () => {
   errEl.textContent = "";
   const email = document.getElementById("email").value.trim();
@@ -254,19 +257,30 @@ document.getElementById("password").addEventListener("keydown", e => {
   if (e.key === "Enter") document.getElementById("loginBtn").click();
 });
 
-// ================== GOOGLE LOGIN ==================
+// ---------- GOOGLE LOGIN (ADMIN ONLY) ----------
 document.getElementById("googleLoginBtn").addEventListener("click", async () => {
   errEl.textContent = "";
   const provider = new GoogleAuthProvider();
   try {
-    await signInWithPopup(auth, provider);
+    const result = await signInWithPopup(auth, provider);
+    if (result.user.email !== ADMIN_EMAIL) {
+      await signOut(auth);
+      errEl.textContent = "❌ Invalid user! Only admin account allowed.";
+    }
   } catch (e) {
     errEl.textContent = "Google login failed: " + (e.code || "Check popup block");
   }
 });
 
+// ---------- AUTH STATE ----------
 onAuthStateChanged(auth, user => {
   if (user) {
+    // ✅ सिर्फ Admin email को अंदर आने दो
+    if (user.email !== ADMIN_EMAIL) {
+      signOut(auth);
+      errEl.textContent = "❌ Invalid user! Only admin account allowed.";
+      return;
+    }
     loginWrap.style.display = "none";
     dash.classList.add("show");
     startListeners();
