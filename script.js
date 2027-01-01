@@ -29,6 +29,18 @@ if (menuToggle && nav) {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// ================== HERO CAR SLIDER ANIMATION ==================
+const heroCars = document.querySelectorAll(".hero-car");
+let currentCar = 0;
+
+if (heroCars.length > 0) {
+  setInterval(() => {
+    heroCars[currentCar].classList.remove("active");
+    currentCar = (currentCar + 1) % heroCars.length;
+    heroCars[currentCar].classList.add("active");
+  }, 4000);
+}
+
 // ================== FILTERS ==================
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
@@ -181,12 +193,10 @@ if (form) {
 
     const win = window.open(waUrl, "_blank");
 
-    // Remove any old manual link if exists
     const oldLink = form.querySelector(".wa-manual-link");
     if (oldLink) oldLink.remove();
 
     if (!win) {
-      // Popup blocked
       const link = document.createElement("a");
       link.href = waUrl;
       link.target = "_blank";
