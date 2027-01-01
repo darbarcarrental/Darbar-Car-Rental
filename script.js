@@ -27,7 +27,6 @@ if (menuToggle && nav) {
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
 }
 
-// Footer year (auto from device date)
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ================== FILTERS ==================
@@ -178,12 +177,32 @@ if (form) {
     ].join("\n");
 
     const encoded = encodeURIComponent(msg);
-    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encoded, "_blank");
+    const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encoded;
 
-    form.reset();
+    const win = window.open(waUrl, "_blank");
+
+    // Remove any old manual link if exists
+    const oldLink = form.querySelector(".wa-manual-link");
+    if (oldLink) oldLink.remove();
+
+    if (!win) {
+      // Popup blocked
+      const link = document.createElement("a");
+      link.href = waUrl;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "👉 Click here to open WhatsApp & send enquiry";
+      link.className = "wa-manual-link";
+      link.style.cssText = "display:block;margin-top:12px;padding:12px;background:#25D366;color:#fff;text-align:center;font-weight:700;border-radius:4px;text-decoration:none";
+      form.appendChild(link);
+      alert("Popup block ho gaya. Neeche diye gaye green button par click karke WhatsApp kholo.");
+    } else {
+      form.reset();
+      alert("✅ Enquiry bhej di gayi! WhatsApp me message send karo.");
+    }
+
     btn.disabled = false;
     btn.innerHTML = original;
-    alert("✅ Enquiry bhej di gayi! WhatsApp me message send karo.");
   });
 }
 
