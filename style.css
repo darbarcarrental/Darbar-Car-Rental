@@ -19,7 +19,7 @@ nav a:hover{color:#d7b36e}
 .nav-cta{border:1px solid #b99350;padding:12px 19px;color:#e1c184}
 .menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
 
-/* ================= HERO WITH ASPHALT ROAD + CITY SKYLINE BG ================= */
+/* ================= HERO WITH ORIGINAL BG ================= */
 .hero{
   min-height:650px;
   position:relative;
@@ -28,20 +28,16 @@ nav a:hover{color:#d7b36e}
   align-items:center;
   padding:70px 10%;
   overflow:hidden;
-  /* Road + Sky + City Skyline background (2nd image jaisa) */
-  background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+  background:#171715 url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
 }
 
 .hero-bg{display:none}
 
-/* Dark left gradient taaki text saaf padhe */
 .hero-shade{
   position:absolute;
   inset:0;
   z-index:1;
-  background:
-    linear-gradient(90deg, rgba(8,8,7,.96) 0%, rgba(8,8,7,.82) 42%, rgba(10,10,9,.25) 75%, rgba(10,10,9,.15) 100%),
-    linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 35%, rgba(0,0,0,.55) 100%);
+  background:linear-gradient(90deg, rgba(8,8,7,.94) 0%, rgba(8,8,7,.73) 43%, rgba(8,8,7,.08) 100%);
 }
 
 .hero-content{position:relative;z-index:3;max-width:600px}
@@ -56,83 +52,6 @@ nav a:hover{color:#d7b36e}
   color:#c6c2b8;
   font-size:9px;
   letter-spacing:2px;
-}
-
-/* ==== CAR SLIDER: EK PURA AAYE, NIKLE, PHIR DUSRA ==== */
-.hero-car-slider{
-  position:absolute;
-  right:0;
-  bottom:12%;
-  width:62%;
-  max-width:820px;
-  height:420px;
-  z-index:2;
-  pointer-events:none;
-  overflow:hidden;
-}
-
-/* Road contact shadow strip */
-.hero-car-slider::after{
-  content:"";
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:26px;
-  background:radial-gradient(ellipse at center, rgba(0,0,0,.65), transparent 70%);
-  z-index:0;
-}
-
-.hero-car{
-  position:absolute;
-  bottom:8px;
-  right:0;
-  max-width:100%;
-  max-height:82%;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  opacity:0;
-  transform:translate(130%, 0) scale(.95);
-  /* 18s loop: 6 cars x 3s each = ek puri aayegi, niklegi, phir agli */
-  animation:driveIn 18s linear infinite;
-  filter:drop-shadow(0 18px 12px rgba(0,0,0,.85));
-  will-change:transform, opacity;
-}
-
-/* Har car 3 second ke gap par — koi overlap nahi */
-.hero-car:nth-child(1){animation-delay:0s}
-.hero-car:nth-child(2){animation-delay:3s}
-.hero-car:nth-child(3){animation-delay:6s}
-.hero-car:nth-child(4){animation-delay:9s}
-.hero-car:nth-child(5){animation-delay:12s}
-.hero-car:nth-child(6){animation-delay:15s}
-
-@keyframes driveIn{
-  0%{
-    opacity:0;
-    transform:translate(130%, 0) scale(.95);
-  }
-  4%{
-    opacity:1;
-    transform:translate(70%, 0) scale(.98);
-  }
-  16%{
-    opacity:1;
-    transform:translate(0%, 0) scale(1);
-  }
-  68%{
-    opacity:1;
-    transform:translate(-90%, 0) scale(1.02);
-  }
-  72%{
-    opacity:0;
-    transform:translate(-130%, 0) scale(1.03);
-  }
-  100%{
-    opacity:0;
-    transform:translate(130%, 0) scale(.95);
-  }
 }
 
 .eyebrow,.mini-label{font-size:10px;letter-spacing:3px;color:#c9a45d;font-weight:700}
@@ -239,9 +158,6 @@ footer>a:last-child{color:#d4b16e}
   .contact-grid{grid-template-columns:repeat(2,1fr)}
   .terms-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:900px){
-  .hero-car-slider{width:80%;height:340px;opacity:0.85}
-}
 @media(max-width:650px){
   .header{height:70px;padding:0 5%}
   .brand-mark{width:44px;height:44px}
@@ -249,7 +165,6 @@ footer>a:last-child{color:#d4b16e}
   nav{display:none;position:absolute;top:70px;left:0;right:0;background:#111;padding:20px 7%;flex-direction:column;align-items:flex-start;gap:20px}
   nav.open{display:flex}
   .hero{min-height:600px;padding:60px 7%;background-position:60% center}
-  .hero-car-slider{width:95%;height:280px;right:-10%;opacity:0.8}
   .hero-bottom{left:7%;right:auto;gap:16px}
   .booking-strip{padding:28px 7%;gap:15px}
   .booking-strip h2{font-size:21px}
