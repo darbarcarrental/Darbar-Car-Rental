@@ -22,6 +22,15 @@
     .err{color:#c0392b;font-size:12px;margin-top:12px;min-height:18px}
     .admin-logo{text-align:center;margin-bottom:15px}
     .admin-logo img{width:100px;height:100px;object-fit:contain}
+    .or-divider{text-align:center;color:#aaa;font-size:11px;margin:14px 0;letter-spacing:1px}
+    .google-btn{
+      width:100%;padding:13px;background:#fff;color:#444;
+      border:1px solid #ddd;font-weight:700;letter-spacing:1px;
+      font-size:12px;cursor:pointer;display:flex;align-items:center;
+      justify-content:center;gap:10px;
+    }
+    .google-btn:hover{background:#f7f7f7;border-color:#bbb}
+    .google-btn img{width:20px;height:20px}
 
     .dash{display:none;min-height:100vh}
     .dash.show{display:block}
@@ -110,6 +119,14 @@
     <input id="email" type="email" placeholder="Admin email" autocomplete="username">
     <input id="password" type="password" placeholder="Password" autocomplete="current-password">
     <button id="loginBtn">LOGIN</button>
+
+    <div class="or-divider">OR</div>
+
+    <button id="googleLoginBtn" class="google-btn">
+      <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+      SIGN IN WITH GOOGLE
+    </button>
+
     <div class="err" id="err"></div>
   </div>
 </div>
@@ -189,7 +206,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, addDoc }
   from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
@@ -235,6 +252,17 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
 
 document.getElementById("password").addEventListener("keydown", e => {
   if (e.key === "Enter") document.getElementById("loginBtn").click();
+});
+
+// ================== GOOGLE LOGIN ==================
+document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+  errEl.textContent = "";
+  const provider = new GoogleAuthProvider();
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    errEl.textContent = "Google login failed: " + (e.code || "Check popup block");
+  }
 });
 
 onAuthStateChanged(auth, user => {
@@ -297,7 +325,6 @@ function renderBookings() {
   }
 
   listEl.innerHTML = filtered.map(b => {
-    // ✅ XSS Fix: status ko whitelist se validate karo
     const status = ["new","confirmed","cancelled"].includes(b.status) ? b.status : "new";
     const name = esc(b.name || "-");
     const phone = esc(b.phone || "-");
