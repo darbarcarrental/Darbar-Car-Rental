@@ -29,9 +29,6 @@ if (menuToggle && nav) {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// NOTE: Hero car slider animation ab CSS (@keyframes driveIn) se ek-ke-baad-ek chal rahi hai.
-// Purana JS setInterval slider code hata diya gaya hai taaki koi conflict na ho.
-
 // ================== FILTERS ==================
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
@@ -199,7 +196,7 @@ if (form) {
       alert("Popup block ho gaya. Neeche diye gaye green button par click karke WhatsApp kholo.");
     } else {
       form.reset();
-      alert("✅ Enquiry bhej di gayi! WhatsApp me message send karo.");
+      alert("✅ Enquiry bhej di gayi! WhatsApp me message samajh nahi aaya?");
     }
 
     btn.disabled = false;
