@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy DARBAR CAR RENTAL Source Code</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#f5f3ee;color:#171715;font-family:'DM Sans',sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+
+    /* ================= HERO ================= */
+    .hero-sell{
+      background:#10100f;
+      color:#fff;
+      padding:70px 7%;
+      text-align:center;
+      border-bottom:4px solid #c6a05a;
+    }
+    .hero-sell .eyebrow{font-size:10px;letter-spacing:3px;color:#c9a45d;font-weight:700}
+    .hero-sell h1{
+      font:800 clamp(36px,6vw,60px) 'Playfair Display',serif;
+      margin:15px 0;
+      letter-spacing:-1px;
+    }
+    .hero-sell h1 em{font-style:normal;color:#cba65e}
+    .hero-sell p{color:#c8c5bc;font-size:15px;max-width:650px;margin:0 auto 30px}
+    .hero-sell .price-tag{
+      display:inline-block;
+      background:#c6a05a;
+      color:#10100f;
+      padding:14px 30px;
+      font-size:20px;
+      font-weight:800;
+      margin:10px 0 20px;
+    }
+    .hero-sell .price-tag small{
+      font-size:12px;
+      font-weight:400;
+      display:block;
+      margin-top:3px;
+    }
+    .hero-sell .btn-buy{
+      display:inline-block;
+      background:#25D366;
+      color:#fff;
+      padding:16px 36px;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      border-radius:6px;
+      margin-top:10px;
+    }
+    .hero-sell .btn-buy:hover{background:#1da851}
+
+    /* ================= FEATURES ================= */
+    .features{
+      padding:70px 7%;
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .features h2{
+      text-align:center;
+      font:700 clamp(30px,5vw,46px) 'Playfair Display',serif;
+      margin-bottom:40px;
+    }
+    .features h2 em{font-style:normal;color:#c6a05a}
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+    .feature{
+      background:#fff;
+      padding:26px 22px;
+      border-left:3px solid #c6a05a;
+      box-shadow:0 4px 15px #0000000a;
+    }
+    .feature span{
+      font-size:28px;
+      display:block;
+      margin-bottom:10px;
+    }
+    .feature h3{
+      font:700 18px 'Playfair Display',serif;
+      margin-bottom:8px;
+    }
+    .feature p{font-size:13px;color:#77766f}
+
+    /* ================= SCREENSHOTS ================= */
+    .screenshots{
+      background:#eeece5;
+      padding:70px 7%;
+      text-align:center;
+    }
+    .screenshots h2{
+      font:700 clamp(30px,5vw,46px) 'Playfair Display',serif;
+      margin-bottom:10px;
+    }
+    .screenshots h2 em{font-style:normal;color:#c6a05a}
+    .screenshots p{color:#77766f;font-size:14px;margin-bottom:40px}
+    .shots-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:20px;
+      max-width:1000px;
+      margin:0 auto;
+    }
+    .shots-grid img{
+      width:100%;
+      border-radius:6px;
+      box-shadow:0 8px 25px rgba(0,0,0,.15);
+      border:3px solid #fff;
+    }
+
+    /* ================= TECH STACK ================= */
+    .tech{
+      padding:70px 7%;
+      text-align:center;
+      max-width:900px;
+      margin:0 auto;
+    }
+    .tech h2{
+      font:700 clamp(30px,5vw,46px) 'Playfair Display',serif;
+      margin-bottom:25px;
+    }
+    .tech h2 em{font-style:normal;color:#c6a05a}
+    .tech-list{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:12px;
+    }
+    .tech-item{
+      background:#fff;
+      border:1px solid #e0ddd6;
+      padding:12px 22px;
+      font-size:13px;
+      font-weight:600;
+      color:#444;
+    }
+
+    /* ================= WHAT'S INCLUDED ================= */
+    .included{
+      background:#171715;
+      color:#fff;
+      padding:70px 7%;
+    }
+    .included h2{
+      text-align:center;
+      font:700 clamp(30px,5vw,46px) 'Playfair Display',serif;
+      margin-bottom:40px;
+    }
+    .included h2 em{font-style:normal;color:#cba65e}
+    .included-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:20px;
+      max-width:800px;
+      margin:0 auto;
+    }
+    .included-item{
+      background:#1f1f1c;
+      padding:20px 22px;
+      border-left:3px solid #c6a05a;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:14px;
+    }
+    .included-item span{color:#c6a05a;font-size:20px}
+
+    /* ================= PRICING ================= */
+    .pricing{
+      padding:70px 7%;
+      max-width:900px;
+      margin:0 auto;
+      text-align:center;
+    }
+    .pricing h2{
+      font:700 clamp(30px,5vw,46px) 'Playfair Display',serif;
+      margin-bottom:15px;
+    }
+    .pricing h2 em{font-style:normal;color:#c6a05a}
+    .pricing>p{color:#77766f;font-size:14px;margin-bottom:40px}
+    .price-box{
+      background:#fff;
+      border:2px solid #c6a05a;
+      padding:35px 30px;
+      max-width:450px;
+      margin:0 auto;
+    }
+    .price-box h3{
+      font:700 26px 'Playfair Display',serif;
+      margin-bottom:10px;
+    }
+    .price-box .amount{
+      font-size:48px;
+      font-weight:800;
+      color:#10100f;
+      margin:10px 0;
+    }
+    .price-box .amount small{font-size:14px;font-weight:400;color:#888}
+    .price-box ul{
+      list-style:none;
+      text-align:left;
+      margin:20px 0;
+    }
+    .price-box li{
+      font-size:13px;
+      padding:6px 0;
+      color:#555;
+    }
+    .price-box li::before{content:"✅ ";margin-right:6px}
+    .price-box .btn-buy{
+      display:block;
+      background:#c6a05a;
+      color:#10100f;
+      padding:16px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      margin-top:15px;
+    }
+    .price-box .btn-buy:hover{background:#d8b873}
+
+    /* ================= FAQ ================= */
+    .faq{
+      background:#eeece5;
+      padding:70px 7%;
+    }
+    .faq-inner{max-width:800px;margin:0 auto}
+    .faq h2{
+      text-align:center;
+      font:700 clamp(30px,5vw,46px) 'Playfair Display',serif;
+      margin-bottom:40px;
+    }
+    .faq-item{
+      background:#fff;
+      padding:20px 24px;
+      margin-bottom:12px;
+      border-left:3px solid #c6a05a;
+    }
+    .faq-item h4{
+      font-size:15px;
+      margin-bottom:8px;
+      color:#10100f;
+    }
+    .faq-item p{font-size:13px;color:#77766f}
+
+    /* ================= CTA ================= */
+    .cta-sell{
+      background:#10100f;
+      color:#fff;
+      text-align:center;
+      padding:60px 7%;
+    }
+    .cta-sell h2{
+      font:700 clamp(28px,5vw,42px) 'Playfair Display',serif;
+      margin-bottom:15px;
+    }
+    .cta-sell p{color:#c8c5bc;font-size:14px;margin-bottom:25px}
+    .cta-sell .btn-buy{
+      display:inline-block;
+      background:#25D366;
+      color:#fff;
+      padding:16px 36px;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      border-radius:6px;
+    }
+    .cta-sell .btn-buy:hover{background:#1da851}
+
+    @media(max-width:750px){
+      .features-grid{grid-template-columns:1fr}
+      .shots-grid{grid-template-columns:1fr}
+      .included-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero-sell">
+  <p class="eyebrow">READY TO LAUNCH YOUR CAR RENTAL BUSINESS ONLINE?</p>
+  <h1>DARBAR CAR RENTAL<br><em>Complete Website Source Code</em></h1>
+  <p>एक प्रीमियम, तैयार-से-तैयार कार रेंटल वेबसाइट — बुकिंग सिस्टम, एडमिन पैनल, और WhatsApp इंटीग्रेशन के साथ।</p>
+  <div class="price-tag">
+    ₹4,999 <small>One-time payment</small>
+  </div>
+  <br>
+  <a class="btn-buy" href="https://wa.me/919680370991?text=Hi%20I%20want%20to%20buy%20DARBAR%20CAR%20RENTAL%20source%20code" target="_blank">
+    💬 Buy Now on WhatsApp
+  </a>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features">
+  <h2>✨ What's <em>Inside</em></h2>
+  <div class="features-grid">
+    <div class="feature">
+      <span>🚗</span>
+      <h3>Dynamic Fleet</h3>
+      <p>Firestore से लाइव गाड़ियाँ — Admin Panel से add/edit/delete करो।</p>
+    </div>
+    <div class="feature">
+      <span>📋</span>
+      <h3>Booking System</h3>
+      <p>फॉर्म से बुकिंग → Firestore + WhatsApp enquiry सीधे आपके नंबर पर।</p>
+    </div>
+    <div class="feature">
+      <span>🔐</span>
+      <h3>Admin Panel</h3>
+      <p>Google Login + Email Login, Bookings Manage (Confirm/Cancel/Delete)।</p>
+    </div>
+    <div class="feature">
+      <span>📸</span>
+      <h3>Car Management</h3>
+      <p>Admin Panel से गाड़ियाँ जोड़ो, फोटो/रेट बदलो, हटाओ।</p>
+    </div>
+    <div class="feature">
+      <span>📞</span>
+      <h3>Contact Section</h3>
+      <p>Call, WhatsApp, Email, Instagram — सब एक जगह।</p>
+    </div>
+    <div class="feature">
+      <span>📄</span>
+      <h3>Terms & Privacy</h3>
+      <p>अलग शाही पेज — Documents, Deposit, Safety और Privacy Policy।</p>
+    </div>
+    <div class="feature">
+      <span>📱</span>
+      <h3>Mobile Responsive</h3>
+      <p>हर फोन में एकदम परफेक्ट दिखेगा।</p>
+    </div>
+    <div class="feature">
+      <span>🔍</span>
+      <h3>SEO Friendly</h3>
+      <p>Open Graph, Favicon, Meta tags — Google और WhatsApp पर परफेक्ट।</p>
+    </div>
+    <div class="feature">
+      <span>🔒</span>
+      <h3>Secure Rules</h3>
+      <p>Firestore Rules से Admin-only access, XSS protection।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENSHOTS ================= -->
+<section class="screenshots">
+  <h2>📸 <em>Screenshots</em></h2>
+  <p>असली वेबसाइट की झलक</p>
+  <div class="shots-grid">
+    <img src="https://i.ibb.co/MxKHZ0Q6/1798779454370.png" alt="Hero">
+    <img src="https://i.ibb.co/BHzYP9fr/IMG-20261231-WA0036.jpg" alt="Fleet">
+    <img src="https://i.ibb.co/FqnZmhF8/1798779452181.png" alt="Booking">
+    <img src="https://i.ibb.co/5VR1ZsZ/1798779451064.png" alt="Admin">
+  </div>
+</section>
+
+<!-- ================= TECH STACK ================= -->
+<section class="tech">
+  <h2>🛠️ <em>Tech Stack</em></h2>
+  <div class="tech-list">
+    <span class="tech-item">HTML5</span>
+    <span class="tech-item">CSS3</span>
+    <span class="tech-item">JavaScript</span>
+    <span class="tech-item">Firebase Firestore</span>
+    <span class="tech-item">Firebase Auth</span>
+    <span class="tech-item">WhatsApp API</span>
+    <span class="tech-item">GitHub Pages</span>
+  </div>
+</section>
+
+<!-- ================= WHAT'S INCLUDED ================= -->
+<section class="included">
+  <h2>📦 What's <em>Included</em></h2>
+  <div class="included-grid">
+    <div class="included-item"><span>📄</span> index.html</div>
+    <div class="included-item"><span>🎨</span> style.css</div>
+    <div class="included-item"><span>⚙️</span> script.js</div>
+    <div class="included-item"><span>🔐</span> admin.html</div>
+    <div class="included-item"><span>📋</span> terms.html</div>
+    <div class="included-item"><span>🛡️</span> privacy.html</div>
+    <div class="included-item"><span>📘</span> README.txt</div>
+    <div class="included-item"><span>📜</span> LICENSE.txt</div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing">
+  <h2>💰 <em>Pricing</em></h2>
+  <p>एक बार खरीदो, हमेशा के लिए use करो</p>
+  <div class="price-box">
+    <h3>Complete Package</h3>
+    <div class="amount">₹4,999<small> One-time</small></div>
+    <ul>
+      <li>Complete Source Code (8 files)</li>
+      <li>Step-by-Step Setup Guide (README)</li>
+      <li>License Agreement</li>
+      <li>7 Days Email Support</li>
+      <li>Free Updates (6 months)</li>
+    </ul>
+    <a class="btn-buy" href="https://wa.me/919680370991?text=Hi%20I%20want%20to%20buy%20DARBAR%20CAR%20RENTAL%20source%20code" target="_blank">
+      💬 Buy Now on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq">
+  <div class="faq-inner">
+    <h2>❓ FAQ</h2>
+    <div class="faq-item">
+      <h4>क्या मुझे coding आनी चाहिए?</h4>
+      <p>नहीं, सिर्फ Firebase account बनाना होगा और README follow करना होगा — 30 मिनट का काम है।</p>
+    </div>
+    <div class="faq-item">
+      <h4>क्या मैं अपना नाम और logo लगा सकता हूँ?</h4>
+      <p>हाँ, code में सिर्फ 2-3 जगह बदलनी हैं (नाम, logo, WhatsApp नंबर) — पूरी गाइड README में है।</p>
+    </div>
+    <div class="faq-item">
+      <h4>क्या hosting free है?</h4>
+      <p>हाँ, GitHub Pages पर hosting 100% free है (कोई cost नहीं)।</p>
+    </div>
+    <div class="faq-item">
+      <h4>क्या मैं इसे बेच सकता हूँ?</h4>
+      <p>नहीं, यह single-use license है — एक ही बिज़नेस के लिए use कर सकते हो।</p>
+    </div>
+    <div class="faq-item">
+      <h4>Support कितने दिन का है?</h4>
+      <p>7 दिन email support शामिल है (setup issues के लिए)।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta-sell">
+  <h2>🚀 Ready to Launch Your Business?</h2>
+  <p>आज ही खरीदो और अपनी कार रेंटल वेबसाइट 30 मिनट में LIVE करो।</p>
+  <a class="btn-buy" href="https://wa.me/919680370991?text=Hi%20I%20want%20to%20buy%20DARBAR%20CAR%20RENTAL%20source%20code" target="_blank">
+    💬 Buy Now on WhatsApp
+  </a>
+</section>
+
+</body>
+</html>
