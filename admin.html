@@ -224,7 +224,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const ADMIN_EMAIL = "darbarcarrental@gmail.com";
+// ✅ दोनों Admin emails
+const ADMIN_EMAILS = [
+  "darbarcarrental@gmail.com",
+  "admin@darbarcarrental.com"
+];
 
 const loginWrap = document.getElementById("loginWrap");
 const dash = document.getElementById("dash");
@@ -243,9 +247,16 @@ let editingCarId = null;
 // ---------- EMAIL/PASSWORD LOGIN ----------
 document.getElementById("loginBtn").addEventListener("click", async () => {
   errEl.textContent = "";
-  const email = document.getElementById("email").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
   if (!email || !password) { errEl.textContent = "Email and password required"; return; }
+
+  // ✅ Email check पहले ही कर लो
+  if (!ADMIN_EMAILS.includes(email)) {
+    errEl.textContent = "❌ Invalid user! Only admin account allowed.";
+    return;
+  }
+
   try {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (e) {
@@ -263,7 +274,7 @@ document.getElementById("googleLoginBtn").addEventListener("click", async () => 
   const provider = new GoogleAuthProvider();
   try {
     const result = await signInWithPopup(auth, provider);
-    if (result.user.email !== ADMIN_EMAIL) {
+    if (!ADMIN_EMAILS.includes(result.user.email)) {
       await signOut(auth);
       errEl.textContent = "❌ Invalid user! Only admin account allowed.";
       return;
@@ -276,8 +287,7 @@ document.getElementById("googleLoginBtn").addEventListener("click", async () => 
 // ---------- AUTH STATE ----------
 onAuthStateChanged(auth, user => {
   if (user) {
-    // ✅ सिर्फ admin email को अंदर आने दो
-    if (user.email !== ADMIN_EMAIL) {
+    if (!ADMIN_EMAILS.includes(user.email)) {
       signOut(auth);
       loginWrap.style.display = "flex";
       dash.classList.remove("show");
